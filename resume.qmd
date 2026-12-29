@@ -1,6 +1,5 @@
 ---
 title: "Resume"
-subtitle: "Data Analyst · Product Data Scientist · MS Business Analytics, UC San Diego (Dec 2026)"
 toc: false
 resources:
   - file/Molly_dads_side_newest_revise1.pdf
