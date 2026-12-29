@@ -3,9 +3,11 @@
     "listing": "/blog.html",
     "items": [
       "/posts/hw4/index.html",
+      "/projects/project2/index.html",
       "/posts/hw3/index.html",
       "/posts/Angrist_Lavy_papers/index.html",
-      "/posts/hw1-ab-testing/index.html"
+      "/posts/hw1-ab-testing/index.html",
+      "/projects/project1/index.html"
     ]
   },
   {
@@ -15,9 +17,7 @@
       "/projects/project6/index.html",
       "/projects/project4/index.html",
       "/projects/project5/index.html",
-      "/projects/project3/index.html",
-      "/projects/project2/index.html",
-      "/projects/project1/index.html"
+      "/projects/project3/index.html"
     ]
   }
 ]

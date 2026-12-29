@@ -1,6 +1,7 @@
 ---
 title: "FOMO Marketing"
 author: "Molly Tseng"
+date: "2026-05-28"
 image: fomo_thumb.png
 description: "A slide deck on the psychology of fear of missing out (scarcity, loss aversion and social comparison) and how brands like Airbnb, Booking.com and Amazon use it."
 categories: [Marketing, Consumer Psychology]

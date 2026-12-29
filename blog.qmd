@@ -3,7 +3,10 @@ title: "Blog"
 subtitle: "Write-ups on experimentation, econometrics and applied modeling."
 toc: false
 listing:
-  contents: posts
+  contents:
+    - "posts/*/index.qmd"
+    - projects/project1/index.qmd
+    - projects/project2/index.qmd
   sort: "date desc"
   type: default
   fields: [image, date, title, subtitle, description]

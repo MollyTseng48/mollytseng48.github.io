@@ -9,8 +9,6 @@ listing:
     - projects/project4/index.qmd
     - projects/project5/index.qmd
     - projects/project3/index.qmd
-    - projects/project2/index.qmd
-    - projects/project1/index.qmd
   type: grid
   sort: false
   fields: [image, title, description, date]
