@@ -1,0 +1,154 @@
+---
+title: "Designing a Metric Tree for a Food-Delivery App"
+subtitle: "From one North Star metric down to the levers each team can actually move"
+author: "Molly Tseng"
+date: "2026-12-28"
+image: images/metric_tree.png
+description: "How I'd pick a North Star for a food-delivery app, break it into demand, frequency and fulfillment drivers, add guardrails, and use the tree to diagnose a drop."
+categories: [Product Analytics, Metrics, Case Study]
+---
+
+::: {.callout-note appearance="simple"}
+**QuickBite is a fictional food-delivery app.** This post is about the framework; no real company data is used.
+:::
+
+## Why a Metric Tree?
+
+A single dashboard number like "orders are down 5%" doesn't tell anyone what to do. A **metric tree** breaks the top-level goal into smaller metrics that multiply or add up to it, until each one belongs to a team that can move it. When the top number changes, you walk down the tree to find which branch moved.
+
+## Step 1 · Pick the North Star
+
+| Candidate | Problem |
+|---|---|
+| Daily active users | People can open the app and not order. Activity isn't value. |
+| Gross merchandise value (GMV) | Goes up with price increases or large one-off orders, even if fewer people are served |
+| Orders placed | Counts orders that get cancelled or never arrive |
+| **Weekly delivered orders** | **Only counts orders that actually reached a customer** |
+
+**Weekly delivered orders** captures value for all three sides: the customer got food, the restaurant made a sale, the courier completed a trip. Weekly (not daily) smooths out the Friday/Saturday spikes typical of food delivery.
+
+## Step 2 · Break It Down
+
+```{=html}
+<style>
+.mt{font-family:Inter,system-ui,sans-serif;margin:1.2rem 0 1.8rem}
+.mt *{box-sizing:border-box}
+.mt-root{max-width:420px;margin:0 auto;background:#0e1a2b;color:#fff;border-radius:12px;padding:.9rem 1.1rem;text-align:center}
+.mt-root small{display:block;font-size:.68rem;letter-spacing:.14em;color:#d9bb7f;text-transform:uppercase}
+.mt-root strong{display:block;font-size:1.25rem;margin:.15rem 0}
+.mt-root span{font-size:.78rem;color:#c9d0da}
+.mt-eq{text-align:center;font-family:'JetBrains Mono',monospace;font-size:.8rem;color:#5f6670;margin:.7rem 0 .2rem}
+.mt-eq b{color:#1f2328;font-weight:600}
+.mt-stem{width:2px;height:16px;background:#b9b3a6;margin:0 auto}
+.mt-bar{height:2px;background:#b9b3a6;margin:0 16.66%}
+.mt-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.mt-col{display:flex;flex-direction:column;align-items:stretch}
+.mt-col::before{content:"";width:2px;height:16px;background:#b9b3a6;margin:0 auto}
+.mt-l1{background:#fff;border:1px solid #e3ddd1;border-top:5px solid var(--c);border-radius:10px;padding:.7rem .8rem}
+.mt-l1 small{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--c);font-weight:700}
+.mt-l1 strong{display:block;font-size:.98rem;color:#1f2328;margin:.1rem 0 .15rem}
+.mt-l1 em{font-style:normal;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:#5f6670}
+.mt-l2{margin:.5rem 0 0 .9rem;border-left:2px solid #d8d2c5;padding-left:.7rem;display:flex;flex-direction:column;gap:.4rem}
+.mt-l2 div{position:relative;background:#fbfaf7;border:1px solid #e9e4da;border-radius:7px;padding:.45rem .6rem;font-size:.8rem;color:#1f2328;line-height:1.35}
+.mt-l2 div::before{content:"";position:absolute;left:-.78rem;top:50%;width:.7rem;border-top:2px solid #d8d2c5}
+.mt-l2 div span{display:block;font-size:.72rem;color:#5f6670;margin-top:.1rem}
+.mt-l2 div i{font-style:normal;float:right;font-size:.64rem;color:var(--c);font-weight:600;margin-left:.4rem}
+.mt-guard{margin-top:1.1rem;border:1px dashed #c0502e;border-radius:10px;padding:.7rem .9rem;background:#fdf5f2}
+.mt-guard strong{font-size:.86rem;color:#a0402a}
+.mt-guard div{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.45rem}
+.mt-guard span{font-size:.76rem;background:#fff;border:1px solid #efcfc5;border-radius:6px;padding:.25rem .55rem;color:#5f3a30}
+@media(max-width:760px){.mt-cols{grid-template-columns:1fr}.mt-bar{display:none}}
+</style>
+<div class="mt" role="figure" aria-label="Metric tree. Weekly delivered orders equals active customers times orders per customer times delivery completion rate, each broken into input metrics with owning teams, plus guardrail metrics.">
+ <div class="mt-root"><small>North Star</small><strong>Weekly delivered orders</strong><span>orders that reached a customer this week</span></div>
+ <div class="mt-eq"><b>Active customers</b> × <b>Orders per customer</b> × <b>Completion rate</b></div>
+ <div class="mt-stem"></div><div class="mt-bar"></div>
+ <div class="mt-cols">
+  <div class="mt-col" style="--c:#2563a8"><div class="mt-l1"><small>Reach</small><strong>Weekly active customers</strong><em>new + retained + resurrected</em></div>
+   <div class="mt-l2">
+    <div><i>Growth</i>New customers<span>installs × sign-up rate × first-order rate</span></div>
+    <div><i>CRM</i>Retained customers<span>ordered last week and this week</span></div>
+    <div><i>CRM</i>Resurrected customers<span>inactive 4+ weeks, ordered again</span></div>
+   </div></div>
+  <div class="mt-col" style="--c:#c08a2e"><div class="mt-l1"><small>Frequency</small><strong>Orders per active customer</strong><em>placed orders ÷ customers</em></div>
+   <div class="mt-l2">
+    <div><i>Product</i>Sessions per customer<span>how often they open the app</span></div>
+    <div><i>Product</i>Session → order conversion<span>menu view → add to cart → checkout → order</span></div>
+    <div><i>Marketplace</i>Selection &amp; price<span>restaurants in range, delivery fee, promos</span></div>
+   </div></div>
+  <div class="mt-col" style="--c:#2f6f73"><div class="mt-l1"><small>Fulfillment</small><strong>Delivery completion rate</strong><em>delivered ÷ placed</em></div>
+   <div class="mt-l2">
+    <div><i>Partners</i>Restaurant acceptance rate<span>orders accepted ÷ orders received</span></div>
+    <div><i>Logistics</i>Courier assignment rate<span>orders with a courier within 5 min</span></div>
+    <div><i>Ops</i>Cancellation rate<span>by customer, restaurant or courier</span></div>
+   </div></div>
+ </div>
+ <div class="mt-guard"><strong>Guardrails: must not get worse while the North Star grows</strong>
+  <div><span>On-time delivery %</span><span>Order rating / CSAT</span><span>Refund rate</span><span>Contribution margin per order</span><span>Courier earnings per hour</span></div>
+ </div>
+</div>
+```
+
+Each branch answers one question:
+
+- **Reach:** are enough people using us? Split into new, retained and resurrected customers, because each needs a different fix: acquisition, product quality or win-back campaigns.
+- **Frequency:** do customers order often? This is where most product work lands: the browsing and checkout experience, plus selection and price.
+- **Fulfillment:** do placed orders actually arrive? This is the supply side: restaurants accepting orders and couriers being available.
+
+## Step 3 · Add Guardrails
+
+Every North Star can be gamed. Heavy discounts raise orders but destroy margin; pushing couriers harder raises completion but hurts on-time delivery. **Guardrail metrics** are the ones that must not get worse when a team moves its input metric. Any experiment that improves its target but breaks a guardrail doesn't ship.
+
+## Step 4 · Define Every Metric Precisely
+
+A tree only works if everyone computes the numbers the same way.
+
+| Metric | Definition | Grain | Owner |
+|---|---|---|---|
+| Weekly delivered orders | Orders with status `delivered`, by delivery week | Week | Leadership |
+| Weekly active customers | Customers who placed ≥ 1 order in the week | Week | Growth / CRM |
+| Orders per active customer | Placed orders ÷ weekly active customers | Week | Product |
+| Session → order conversion | Sessions with an order ÷ all sessions | Day | Product |
+| Delivery completion rate | Delivered orders ÷ placed orders | Day | Ops / Logistics |
+| On-time delivery % | Delivered by the ETA shown at checkout | Day | Logistics |
+
+```sql
+-- North Star and its three first-level drivers, by week
+WITH weekly AS (
+  SELECT
+    DATE_TRUNC('week', placed_at)                                    AS week,
+    COUNT(*)                                                          AS placed_orders,
+    COUNT(*) FILTER (WHERE status = 'delivered')                      AS delivered_orders,
+    COUNT(DISTINCT customer_id)                                       AS active_customers
+  FROM orders
+  GROUP BY 1
+)
+SELECT
+  week,
+  delivered_orders,                                                  -- North Star
+  active_customers,                                                  -- Reach
+  ROUND(1.0 * placed_orders / NULLIF(active_customers, 0), 2)       AS orders_per_customer,   -- Frequency
+  ROUND(1.0 * delivered_orders / NULLIF(placed_orders, 0), 3)       AS completion_rate        -- Fulfillment
+FROM weekly
+ORDER BY week;
+```
+
+The three drivers multiply back to the North Star exactly: active customers × placed orders per customer = placed orders, and placed orders × completion rate = delivered orders. That's what makes the tree useful for diagnosis: any change at the top must show up in at least one branch.
+
+## Step 5 · Use It: "Orders Are Down 5%"
+
+When the North Star drops, walk down one level at a time:
+
+1. **Which branch moved?** Say reach and completion are flat, but orders per customer fell.
+2. **Which input under it moved?** Sessions per customer are flat, but session → order conversion dropped.
+3. **Which step of the funnel?** Add-to-cart is normal, but checkout → order fell, and only for card payments.
+4. **Hand it to the owner** with the evidence: Product and Payments look at the checkout change that shipped that week.
+
+Without the tree, "orders are down" turns into a meeting where every team explains why it isn't them. With it, the drop has an address.
+
+## Takeaways
+
+- **Pick a North Star that measures delivered value**, not activity or gross revenue.
+- **Break it into branches that multiply back to the top**, and give every leaf an owner.
+- **Guardrails keep teams from winning their metric at the business's expense.**
+- **Write the definitions down.** A tree with fuzzy definitions just moves the arguments.

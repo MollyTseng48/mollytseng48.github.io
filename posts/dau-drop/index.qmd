@@ -1,0 +1,134 @@
+---
+title: "DAU Fell 11% in a Week. How I'd Find Out Why"
+subtitle: "A step-by-step product analytics investigation, from the alert to the root cause"
+author: "Molly Tseng"
+date: "2026-12-28"
+image: images/dau_trend.png
+description: "A five-step framework for diagnosing a sudden metric drop: rule out data issues, segment, list hypotheses, confirm with a funnel, and recommend a fix."
+categories: [Product Analytics, SQL, Case Study]
+---
+
+::: {.callout-note appearance="simple"}
+**All data in this post is simulated** for a fictional food-delivery app, QuickBite. The point is the process, not the numbers.
+:::
+
+## The Alert
+
+![](images/dau_trend.png){fig-alt="Simulated QuickBite daily active users from Oct 5 to Nov 29. DAU follows a steady weekly pattern peaking on Fridays and Saturdays, then drops sharply starting Monday Nov 23. The last 7 days are 11% below the previous 7 days."}
+
+Monday morning, the dashboard shows **daily active users (DAU) down 11%** versus the previous week. That's about **14,000 fewer users a day**. The dashed line (same weekday, previous week) shows this isn't the normal weekly pattern.
+
+## My Five-Step Framework
+
+```{=html}
+<style>
+.fw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.5rem;margin:1rem 0 1.6rem;font-family:Inter,system-ui,sans-serif}
+.fw div{position:relative;background:#fff;border:1px solid #e3ddd1;border-top:4px solid #2563a8;border-radius:8px;padding:.7rem .75rem}
+.fw div:last-child{border-top-color:#c08a2e}
+.fw b{display:block;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:#2563a8;letter-spacing:.06em}
+.fw div:last-child b{color:#9a7414}
+.fw strong{display:block;font-size:.92rem;color:#1f2328;margin:.15rem 0 .25rem}
+.fw span{font-size:.78rem;color:#5f6670;line-height:1.4;display:block}
+@media(max-width:760px){.fw{grid-template-columns:1fr}}
+</style>
+<div class="fw">
+ <div><b>STEP 1</b><strong>Is it real?</strong><span>Rule out tracking, pipeline and calendar effects</span></div>
+ <div><b>STEP 2</b><strong>When &amp; how fast?</strong><span>Sudden drops point to internal changes</span></div>
+ <div><b>STEP 3</b><strong>Where?</strong><span>Segment until the drop is concentrated</span></div>
+ <div><b>STEP 4</b><strong>Why?</strong><span>List hypotheses, test each against the data</span></div>
+ <div><b>STEP 5</b><strong>Confirm &amp; act</strong><span>Prove the cause, size it, recommend a fix</span></div>
+</div>
+```
+
+## Step 1 · Is the Drop Real?
+
+Before blaming the product, rule out the boring explanations. A surprising number of "metric drops" are measurement problems.
+
+| Check | How I'd check it | Result |
+|---|---|---|
+| Tracking or definition change | Release notes; events per active user by day | No change |
+| Late or missing data | Today's row counts vs. a normal day | Pipeline complete |
+| Holiday or seasonality | Same weekday last week and last year | No holiday that week |
+| Bot or test-account filter change | Filter config history | No change |
+
+**Verdict: the drop is real.** Now find where it lives.
+
+## Step 2 · When Did It Start, and How Fast?
+
+The drop starts on **Monday, Nov 23** and reaches its full size within two days. That shape matters:
+
+| Shape | Usual suspects |
+|---|---|
+| **Sudden, step-like** | App release, outage, config change, broken tracking |
+| Gradual, over weeks | Competitor, seasonality, product fatigue, pricing |
+
+A sudden step points to **something we changed**, so the next question is which users it hit.
+
+## Step 3 · Where Is It Concentrated?
+
+![](images/segment_drop.png){fig-alt="Simulated week-over-week DAU change by segment. Platform: Android -21%, iOS 0%, Web 0%. Region: North -11%, South -10%, East -12%, West -11%. User type: new -13%, returning -11%, resurrected -12%. App version, active rate per install: Android 5.1 +1%, Android 5.2 -34%, iOS 9.4 0%."}
+
+- **Platform:** the whole drop is on **Android (−21%)**. iOS and Web are flat.
+- **Region and user type:** the drop is spread evenly, so it isn't a local event or a marketing change aimed at one group.
+- **App version:** users on **Android 5.2** are 34% less active than they were the week before. Users still on 5.1 are fine.
+
+```sql
+-- Daily active users by platform and app version, this week vs. last week
+SELECT
+  platform,
+  app_version,
+  COUNT(DISTINCT CASE WHEN event_date >= CURRENT_DATE - 7 THEN user_id END) AS dau_this_week,
+  COUNT(DISTINCT CASE WHEN event_date <  CURRENT_DATE - 7 THEN user_id END) AS dau_last_week
+FROM app_events
+WHERE event_date >= CURRENT_DATE - 14
+GROUP BY platform, app_version
+ORDER BY platform, app_version;
+```
+
+## Step 4 · Why? Test Every Hypothesis
+
+| Hypothesis | Evidence for | Evidence against | Verdict |
+|---|---|---|---|
+| **Android 5.2 release broke something** | Drop starts the day the rollout starts; only 5.2 users affected | — | **Likely** |
+| Competitor promotion | — | iOS is flat; all regions fell equally | Unlikely |
+| Marketing spend cut | — | New and returning users fell equally; iOS flat | Unlikely |
+| Play Store or Android OS issue | — | Android 5.1 users are unaffected | Unlikely |
+
+## Step 5 · Confirm the Cause
+
+![](images/login_funnel.png){fig-alt="Simulated login funnel by Android version. Android 5.1: saw login screen 100%, submitted login 92%, login succeeded 88%, reached home feed 87%, placed order 26%. Android 5.2: 100%, 92%, 58%, 57%, 17%."}
+
+Following 5.2 users through the login flow shows exactly where they get stuck. They submit the login form as often as 5.1 users (92%), but **login succeeds only 63% of the time, versus 96% on 5.1**. Users who can't log in don't count as active and can't order.
+
+```sql
+-- Login funnel by app version, last 7 days
+SELECT
+  app_version,
+  COUNT(DISTINCT CASE WHEN event_name = 'login_screen_view' THEN session_id END) AS saw_login,
+  COUNT(DISTINCT CASE WHEN event_name = 'login_submit'      THEN session_id END) AS submitted,
+  COUNT(DISTINCT CASE WHEN event_name = 'login_success'     THEN session_id END) AS succeeded,
+  ROUND(1.0 * COUNT(DISTINCT CASE WHEN event_name = 'login_success' THEN session_id END)
+            / NULLIF(COUNT(DISTINCT CASE WHEN event_name = 'login_submit' THEN session_id END), 0), 3)
+    AS login_success_rate
+FROM app_events
+WHERE platform = 'android'
+  AND event_date >= CURRENT_DATE - 7
+GROUP BY app_version;
+```
+
+## Impact & Recommendation
+
+::: {.callout-important appearance="simple"}
+**Root cause:** a login bug in Android 5.2. It explains about **14,000 lost daily active users**, essentially the entire 11% drop.
+:::
+
+1. **Stop the rollout now** and roll affected users back to 5.1 where possible.
+2. **Ship a hotfix** for the login flow, then resume the staged rollout.
+3. **Add a guardrail alert** on login success rate by app version, so a bug like this is caught within hours of a release, not a week later.
+4. **Gate future rollouts** on guardrail metrics: pause automatically if login or checkout success drops on the new version.
+
+## Takeaways
+
+- **Rule out data problems first.** It's the cheapest check and a common culprit.
+- **The shape of the drop narrows the search.** Sudden means something changed; gradual means something shifted.
+- **Segment until one group explains the whole drop**, then use a funnel to find the exact broken step.

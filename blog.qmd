@@ -1,6 +1,6 @@
 ---
 title: "Blog"
-subtitle: "Write-ups on experimentation, econometrics and applied modeling."
+subtitle: "Write-ups on product analytics, experimentation and applied modeling."
 toc: false
 listing:
   contents:

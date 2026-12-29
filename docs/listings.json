@@ -2,6 +2,8 @@
   {
     "listing": "/blog.html",
     "items": [
+      "/posts/dau-drop/index.html",
+      "/posts/metric-tree/index.html",
       "/posts/hw4/index.html",
       "/projects/project2/index.html",
       "/posts/hw3/index.html",

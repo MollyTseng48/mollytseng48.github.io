@@ -4,7 +4,7 @@
     "href": "blog.html",
     "title": "Blog",
     "section": "",
-    "text": "MaxDiff Analysis of MSBA Class Preferences\n\n\nCounts, MLE, and Bayesian estimation of the MNL model\n\n\n\n\n\n\n\n\nMay 28, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nFOMO Marketing\n\n\n\n\n\nA slide deck on the psychology of fear of missing out (scarcity, loss aversion and social comparison) and how brands like Airbnb, Booking.com and Amazon use it.\n\n\n\n\n\nMay 28, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nPoisson Regression and Maximum Likelihood Estimation\n\n\nA Case Study of Blueprinty’s Software and Patent Awards\n\n\n\n\n\n\n\n\nMay 17, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nReplication of Angrist and Lavy (1999)\n\n\nUsing maimonides’ rule to estimate the effect of class size on scholastic achievement\n\n\n\n\n\n\n\n\nApr 21, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nA/B Testing a Call to Action\n\n\nSimulating Key Ideas from Classical Frequentist Statistics\n\n\n\n\n\n\n\n\nApr 14, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nExplore Taiwan 🇹🇼\n\n\n\n\n\nA visual Quarto slide deck touring North, Central, South and East Taiwan, with must-visit spots in each region.\n\n\n\n\n\nApr 10, 2026\n\n\n\n\n\nNo matching items"
+    "text": "DAU Fell 11% in a Week. How I’d Find Out Why\n\n\nA step-by-step product analytics investigation, from the alert to the root cause\n\n\nA five-step framework for diagnosing a sudden metric drop: rule out data issues, segment, list hypotheses, confirm with a funnel, and recommend a fix.\n\n\n\n\n\nDec 28, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nDesigning a Metric Tree for a Food-Delivery App\n\n\nFrom one North Star metric down to the levers each team can actually move\n\n\nHow I’d pick a North Star for a food-delivery app, break it into demand, frequency and fulfillment drivers, add guardrails, and use the tree to diagnose a drop.\n\n\n\n\n\nDec 28, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nMaxDiff Analysis of MSBA Class Preferences\n\n\nCounts, MLE, and Bayesian estimation of the MNL model\n\n\n\n\n\n\n\n\nMay 28, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nFOMO Marketing\n\n\n\n\n\nA slide deck on the psychology of fear of missing out (scarcity, loss aversion and social comparison) and how brands like Airbnb, Booking.com and Amazon use it.\n\n\n\n\n\nMay 28, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nPoisson Regression and Maximum Likelihood Estimation\n\n\nA Case Study of Blueprinty’s Software and Patent Awards\n\n\n\n\n\n\n\n\nMay 17, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nReplication of Angrist and Lavy (1999)\n\n\nUsing maimonides’ rule to estimate the effect of class size on scholastic achievement\n\n\n\n\n\n\n\n\nApr 21, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nA/B Testing a Call to Action\n\n\nSimulating Key Ideas from Classical Frequentist Statistics\n\n\n\n\n\n\n\n\nApr 14, 2026\n\n\n\n\n\n\n\n\n\n\n\n\nExplore Taiwan 🇹🇼\n\n\n\n\n\nA visual Quarto slide deck touring North, Central, South and East Taiwan, with must-visit spots in each region.\n\n\n\n\n\nApr 10, 2026\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "blog.html#blog",
@@ -908,5 +908,131 @@
     "title": "Retail BI Pipeline on Databricks",
     "section": "Databricks Lakehouse Architecture",
     "text": "Databricks Lakehouse Architecture\nThe whole warehouse runs on Databricks: Unity Catalog governs every table, every layer is stored as Delta Lake tables, notebooks run on serverless compute, and the dashboard reads from a SQL warehouse.\n\n\n\nDatabricks LakehouseUnity CataloggovernanceDelta LakestorageServerlesscomputeSQL Warehouseserving\n\n QA check\n Rejected rows\n Databricks feature used\n\n\n\n 00Source & setupLand the raw files\n dunnhumby's The Complete Journey: 8 CSV files covering transactions, products, household demographics, campaigns, coupons and in-store promotions.\n Unity CatalogVolume4 schemas\n OutputFiles uploaded to a Unity Catalog landing volume; Bronze, Silver, Gold and QA schemas created\nServerless notebooksEach step is one notebook, run in a fixed order (00 → 05b)\n\n01 · ingest\n\n\n 01BronzeStore exactly what arrived\n Every business column is loaded as text, so a bad value can never break the load. Three tracking columns are added to each row: source file, ingestion time and batch ID.\n Delta tableServerless notebook\n Output8 Bronze tables, including 2,595,732 transaction lines\nNever editedBronze is the permanent record, so any later step can be rebuilt from it\n\n02 · profile\n\n\n 02ProfilingFind the problems before fixing them\n Checked missing values, key uniqueness, data types, distributions, financial precision, links between tables and business-rule violations.\n Serverless notebook\n Output18 data quality findings → 48 documented cleaning rules\n\n\n03 · clean\n\n\n 03SilverClean, typed and flagged\n Cast types, trim and standardize text, and remove duplicates on business keys. Unusual rows (fuel lines, zero-quantity rows, extreme quantities) are flagged, not deleted, so each KPI decides what to include.\n Delta tableQuarantine Delta table\n Output100% of rows kept · 0 type-conversion failures · 0 duplicate keys\n\n Quarantine tableRows that fail validation go here with a reason: invalid, duplicate or conflict\n QA 6/6 passedRow retention, unique keys, financial totals, formats\n\n\n04 · incremental load\n\n\n 04Version-aware MERGELoad new data without reloading everything\n Each incoming row is matched on basket ID + product ID. Event time, arrival time, batch ID and record version are tracked separately, so late and out-of-order data is safe.\n new keyINSERTnewer versionUPDATEsame or olderIGNOREinvalidQUARANTINE\n Delta MERGE INTODelta table\n OutputProduction run: 2,595,732 rows · 0 duplicate keys · $0.00 difference · 0 changes on rerun\n\n QA 8/8 scenarios passedNew rows, corrections, late arrivals, older versions, replays, invalid-row recovery\n\n\n05 · model\n\n\n 05GoldModel for questions, define KPIs once\n A star schema with 3 dimensions (product, household, week), 3 facts at different grains (sales line, basket, household-week) and 2 reference tables. Business rules apply here, e.g. revenue excludes fuel, gift cards and coupons.\n Delta tablesUnity Catalog\n Output7 reporting marts, one for each dashboard question\n\n QA 43/43 passed22 structural + 21 reference checks. If a critical check fails, the run stops\n\n\n05b · serve\n\n\n 05bDashboardAnswer the business questions\n A 3-page Databricks AI/BI dashboard on a live SQL warehouse: Performance, Growth and Retention. Genie answers questions in plain English, and ai_query labels each basket's shopping mission.\n SQL WarehouseAI/BI DashboardGenieai_query\n OutputNumbers always match the latest pipeline run\nFallbackA saved extract keeps the dashboard working if the warehouse is down\n\n\n\nData quality: flag, don’t delete\n\n18 findings → 48 rules. 100% of rows kept; bad rows go to quarantine with a reason.\n\n\nRevenue: exclude non-grocery sales\n\nFuel and gift cards are left out of the revenue KPI, but kept in the database.\n\n\nMERGE test results\n\n\n\nTest scenario\nResult\n\n\n\n\nInitial load\n1,357 inserted\n\n\nReplay same batch\n0 changes\n\n\nNew records\n3,675 inserted\n\n\nCorrections\n10 updated\n\n\nLate arrivals\n524 inserted\n\n\nOlder versions\n10 ignored\n\n\nInvalid record\n1 quarantined\n\n\nFixed invalid record\n1 reprocessed"
+  },
+  {
+    "objectID": "posts/dau-drop/index.html",
+    "href": "posts/dau-drop/index.html",
+    "title": "DAU Fell 11% in a Week. How I’d Find Out Why",
+    "section": "",
+    "text": "All data in this post is simulated for a fictional food-delivery app, QuickBite. The point is the process, not the numbers."
+  },
+  {
+    "objectID": "posts/dau-drop/index.html#the-alert",
+    "href": "posts/dau-drop/index.html#the-alert",
+    "title": "DAU Fell 11% in a Week. How I’d Find Out Why",
+    "section": "The Alert",
+    "text": "The Alert\n\nMonday morning, the dashboard shows daily active users (DAU) down 11% versus the previous week. That’s about 14,000 fewer users a day. The dashed line (same weekday, previous week) shows this isn’t the normal weekly pattern."
+  },
+  {
+    "objectID": "posts/dau-drop/index.html#my-five-step-framework",
+    "href": "posts/dau-drop/index.html#my-five-step-framework",
+    "title": "DAU Fell 11% in a Week. How I’d Find Out Why",
+    "section": "My Five-Step Framework",
+    "text": "My Five-Step Framework\n\n\n STEP 1Is it real?Rule out tracking, pipeline and calendar effects\n STEP 2When & how fast?Sudden drops point to internal changes\n STEP 3Where?Segment until the drop is concentrated\n STEP 4Why?List hypotheses, test each against the data\n STEP 5Confirm & actProve the cause, size it, recommend a fix"
+  },
+  {
+    "objectID": "posts/dau-drop/index.html#step-1-is-the-drop-real",
+    "href": "posts/dau-drop/index.html#step-1-is-the-drop-real",
+    "title": "DAU Fell 11% in a Week. How I’d Find Out Why",
+    "section": "Step 1 · Is the Drop Real?",
+    "text": "Step 1 · Is the Drop Real?\nBefore blaming the product, rule out the boring explanations. A surprising number of “metric drops” are measurement problems.\n\n\n\n\n\n\n\n\nCheck\nHow I’d check it\nResult\n\n\n\n\nTracking or definition change\nRelease notes; events per active user by day\nNo change\n\n\nLate or missing data\nToday’s row counts vs. a normal day\nPipeline complete\n\n\nHoliday or seasonality\nSame weekday last week and last year\nNo holiday that week\n\n\nBot or test-account filter change\nFilter config history\nNo change\n\n\n\nVerdict: the drop is real. Now find where it lives."
+  },
+  {
+    "objectID": "posts/dau-drop/index.html#step-2-when-did-it-start-and-how-fast",
+    "href": "posts/dau-drop/index.html#step-2-when-did-it-start-and-how-fast",
+    "title": "DAU Fell 11% in a Week. How I’d Find Out Why",
+    "section": "Step 2 · When Did It Start, and How Fast?",
+    "text": "Step 2 · When Did It Start, and How Fast?\nThe drop starts on Monday, Nov 23 and reaches its full size within two days. That shape matters:\n\n\n\n\n\n\n\nShape\nUsual suspects\n\n\n\n\nSudden, step-like\nApp release, outage, config change, broken tracking\n\n\nGradual, over weeks\nCompetitor, seasonality, product fatigue, pricing\n\n\n\nA sudden step points to something we changed, so the next question is which users it hit."
+  },
+  {
+    "objectID": "posts/dau-drop/index.html#step-3-where-is-it-concentrated",
+    "href": "posts/dau-drop/index.html#step-3-where-is-it-concentrated",
+    "title": "DAU Fell 11% in a Week. How I’d Find Out Why",
+    "section": "Step 3 · Where Is It Concentrated?",
+    "text": "Step 3 · Where Is It Concentrated?\n\n\nPlatform: the whole drop is on Android (−21%). iOS and Web are flat.\nRegion and user type: the drop is spread evenly, so it isn’t a local event or a marketing change aimed at one group.\nApp version: users on Android 5.2 are 34% less active than they were the week before. Users still on 5.1 are fine.\n\n-- Daily active users by platform and app version, this week vs. last week\nSELECT\n  platform,\n  app_version,\n  COUNT(DISTINCT CASE WHEN event_date &gt;= CURRENT_DATE - 7 THEN user_id END) AS dau_this_week,\n  COUNT(DISTINCT CASE WHEN event_date &lt;  CURRENT_DATE - 7 THEN user_id END) AS dau_last_week\nFROM app_events\nWHERE event_date &gt;= CURRENT_DATE - 14\nGROUP BY platform, app_version\nORDER BY platform, app_version;"
+  },
+  {
+    "objectID": "posts/dau-drop/index.html#step-4-why-test-every-hypothesis",
+    "href": "posts/dau-drop/index.html#step-4-why-test-every-hypothesis",
+    "title": "DAU Fell 11% in a Week. How I’d Find Out Why",
+    "section": "Step 4 · Why? Test Every Hypothesis",
+    "text": "Step 4 · Why? Test Every Hypothesis\n\n\n\n\n\n\n\n\n\nHypothesis\nEvidence for\nEvidence against\nVerdict\n\n\n\n\nAndroid 5.2 release broke something\nDrop starts the day the rollout starts; only 5.2 users affected\n—\nLikely\n\n\nCompetitor promotion\n—\niOS is flat; all regions fell equally\nUnlikely\n\n\nMarketing spend cut\n—\nNew and returning users fell equally; iOS flat\nUnlikely\n\n\nPlay Store or Android OS issue\n—\nAndroid 5.1 users are unaffected\nUnlikely"
+  },
+  {
+    "objectID": "posts/dau-drop/index.html#step-5-confirm-the-cause",
+    "href": "posts/dau-drop/index.html#step-5-confirm-the-cause",
+    "title": "DAU Fell 11% in a Week. How I’d Find Out Why",
+    "section": "Step 5 · Confirm the Cause",
+    "text": "Step 5 · Confirm the Cause\n\nFollowing 5.2 users through the login flow shows exactly where they get stuck. They submit the login form as often as 5.1 users (92%), but login succeeds only 63% of the time, versus 96% on 5.1. Users who can’t log in don’t count as active and can’t order.\n-- Login funnel by app version, last 7 days\nSELECT\n  app_version,\n  COUNT(DISTINCT CASE WHEN event_name = 'login_screen_view' THEN session_id END) AS saw_login,\n  COUNT(DISTINCT CASE WHEN event_name = 'login_submit'      THEN session_id END) AS submitted,\n  COUNT(DISTINCT CASE WHEN event_name = 'login_success'     THEN session_id END) AS succeeded,\n  ROUND(1.0 * COUNT(DISTINCT CASE WHEN event_name = 'login_success' THEN session_id END)\n            / NULLIF(COUNT(DISTINCT CASE WHEN event_name = 'login_submit' THEN session_id END), 0), 3)\n    AS login_success_rate\nFROM app_events\nWHERE platform = 'android'\n  AND event_date &gt;= CURRENT_DATE - 7\nGROUP BY app_version;"
+  },
+  {
+    "objectID": "posts/dau-drop/index.html#impact-recommendation",
+    "href": "posts/dau-drop/index.html#impact-recommendation",
+    "title": "DAU Fell 11% in a Week. How I’d Find Out Why",
+    "section": "Impact & Recommendation",
+    "text": "Impact & Recommendation\n\n\n\n\n\n\nRoot cause: a login bug in Android 5.2. It explains about 14,000 lost daily active users, essentially the entire 11% drop.\n\n\n\n\nStop the rollout now and roll affected users back to 5.1 where possible.\nShip a hotfix for the login flow, then resume the staged rollout.\nAdd a guardrail alert on login success rate by app version, so a bug like this is caught within hours of a release, not a week later.\nGate future rollouts on guardrail metrics: pause automatically if login or checkout success drops on the new version."
+  },
+  {
+    "objectID": "posts/dau-drop/index.html#takeaways",
+    "href": "posts/dau-drop/index.html#takeaways",
+    "title": "DAU Fell 11% in a Week. How I’d Find Out Why",
+    "section": "Takeaways",
+    "text": "Takeaways\n\nRule out data problems first. It’s the cheapest check and a common culprit.\nThe shape of the drop narrows the search. Sudden means something changed; gradual means something shifted.\nSegment until one group explains the whole drop, then use a funnel to find the exact broken step."
+  },
+  {
+    "objectID": "posts/metric-tree/index.html",
+    "href": "posts/metric-tree/index.html",
+    "title": "Designing a Metric Tree for a Food-Delivery App",
+    "section": "",
+    "text": "QuickBite is a fictional food-delivery app. This post is about the framework; no real company data is used."
+  },
+  {
+    "objectID": "posts/metric-tree/index.html#why-a-metric-tree",
+    "href": "posts/metric-tree/index.html#why-a-metric-tree",
+    "title": "Designing a Metric Tree for a Food-Delivery App",
+    "section": "Why a Metric Tree?",
+    "text": "Why a Metric Tree?\nA single dashboard number like “orders are down 5%” doesn’t tell anyone what to do. A metric tree breaks the top-level goal into smaller metrics that multiply or add up to it, until each one belongs to a team that can move it. When the top number changes, you walk down the tree to find which branch moved."
+  },
+  {
+    "objectID": "posts/metric-tree/index.html#step-1-pick-the-north-star",
+    "href": "posts/metric-tree/index.html#step-1-pick-the-north-star",
+    "title": "Designing a Metric Tree for a Food-Delivery App",
+    "section": "Step 1 · Pick the North Star",
+    "text": "Step 1 · Pick the North Star\n\n\n\n\n\n\n\nCandidate\nProblem\n\n\n\n\nDaily active users\nPeople can open the app and not order. Activity isn’t value.\n\n\nGross merchandise value (GMV)\nGoes up with price increases or large one-off orders, even if fewer people are served\n\n\nOrders placed\nCounts orders that get cancelled or never arrive\n\n\nWeekly delivered orders\nOnly counts orders that actually reached a customer\n\n\n\nWeekly delivered orders captures value for all three sides: the customer got food, the restaurant made a sale, the courier completed a trip. Weekly (not daily) smooths out the Friday/Saturday spikes typical of food delivery."
+  },
+  {
+    "objectID": "posts/metric-tree/index.html#step-2-break-it-down",
+    "href": "posts/metric-tree/index.html#step-2-break-it-down",
+    "title": "Designing a Metric Tree for a Food-Delivery App",
+    "section": "Step 2 · Break It Down",
+    "text": "Step 2 · Break It Down\n\n\n North StarWeekly delivered ordersorders that reached a customer this week\n Active customers × Orders per customer × Completion rate\n \n \n  ReachWeekly active customersnew + retained + resurrected\n   \n    GrowthNew customersinstalls × sign-up rate × first-order rate\n    CRMRetained customersordered last week and this week\n    CRMResurrected customersinactive 4+ weeks, ordered again\n   \n  FrequencyOrders per active customerplaced orders ÷ customers\n   \n    ProductSessions per customerhow often they open the app\n    ProductSession → order conversionmenu view → add to cart → checkout → order\n    MarketplaceSelection & pricerestaurants in range, delivery fee, promos\n   \n  FulfillmentDelivery completion ratedelivered ÷ placed\n   \n    PartnersRestaurant acceptance rateorders accepted ÷ orders received\n    LogisticsCourier assignment rateorders with a courier within 5 min\n    OpsCancellation rateby customer, restaurant or courier\n   \n \n Guardrails: must not get worse while the North Star grows\n  On-time delivery %Order rating / CSATRefund rateContribution margin per orderCourier earnings per hour\n \n\nEach branch answers one question:\n\nReach: are enough people using us? Split into new, retained and resurrected customers, because each needs a different fix: acquisition, product quality or win-back campaigns.\nFrequency: do customers order often? This is where most product work lands: the browsing and checkout experience, plus selection and price.\nFulfillment: do placed orders actually arrive? This is the supply side: restaurants accepting orders and couriers being available."
+  },
+  {
+    "objectID": "posts/metric-tree/index.html#step-3-add-guardrails",
+    "href": "posts/metric-tree/index.html#step-3-add-guardrails",
+    "title": "Designing a Metric Tree for a Food-Delivery App",
+    "section": "Step 3 · Add Guardrails",
+    "text": "Step 3 · Add Guardrails\nEvery North Star can be gamed. Heavy discounts raise orders but destroy margin; pushing couriers harder raises completion but hurts on-time delivery. Guardrail metrics are the ones that must not get worse when a team moves its input metric. Any experiment that improves its target but breaks a guardrail doesn’t ship."
+  },
+  {
+    "objectID": "posts/metric-tree/index.html#step-4-define-every-metric-precisely",
+    "href": "posts/metric-tree/index.html#step-4-define-every-metric-precisely",
+    "title": "Designing a Metric Tree for a Food-Delivery App",
+    "section": "Step 4 · Define Every Metric Precisely",
+    "text": "Step 4 · Define Every Metric Precisely\nA tree only works if everyone computes the numbers the same way.\n\n\n\n\n\n\n\n\n\nMetric\nDefinition\nGrain\nOwner\n\n\n\n\nWeekly delivered orders\nOrders with status delivered, by delivery week\nWeek\nLeadership\n\n\nWeekly active customers\nCustomers who placed ≥ 1 order in the week\nWeek\nGrowth / CRM\n\n\nOrders per active customer\nPlaced orders ÷ weekly active customers\nWeek\nProduct\n\n\nSession → order conversion\nSessions with an order ÷ all sessions\nDay\nProduct\n\n\nDelivery completion rate\nDelivered orders ÷ placed orders\nDay\nOps / Logistics\n\n\nOn-time delivery %\nDelivered by the ETA shown at checkout\nDay\nLogistics\n\n\n\n-- North Star and its three first-level drivers, by week\nWITH weekly AS (\n  SELECT\n    DATE_TRUNC('week', placed_at)                                    AS week,\n    COUNT(*)                                                          AS placed_orders,\n    COUNT(*) FILTER (WHERE status = 'delivered')                      AS delivered_orders,\n    COUNT(DISTINCT customer_id)                                       AS active_customers\n  FROM orders\n  GROUP BY 1\n)\nSELECT\n  week,\n  delivered_orders,                                                  -- North Star\n  active_customers,                                                  -- Reach\n  ROUND(1.0 * placed_orders / NULLIF(active_customers, 0), 2)       AS orders_per_customer,   -- Frequency\n  ROUND(1.0 * delivered_orders / NULLIF(placed_orders, 0), 3)       AS completion_rate        -- Fulfillment\nFROM weekly\nORDER BY week;\nThe three drivers multiply back to the North Star exactly: active customers × placed orders per customer = placed orders, and placed orders × completion rate = delivered orders. That’s what makes the tree useful for diagnosis: any change at the top must show up in at least one branch."
+  },
+  {
+    "objectID": "posts/metric-tree/index.html#step-5-use-it-orders-are-down-5",
+    "href": "posts/metric-tree/index.html#step-5-use-it-orders-are-down-5",
+    "title": "Designing a Metric Tree for a Food-Delivery App",
+    "section": "Step 5 · Use It: “Orders Are Down 5%”",
+    "text": "Step 5 · Use It: “Orders Are Down 5%”\nWhen the North Star drops, walk down one level at a time:\n\nWhich branch moved? Say reach and completion are flat, but orders per customer fell.\nWhich input under it moved? Sessions per customer are flat, but session → order conversion dropped.\nWhich step of the funnel? Add-to-cart is normal, but checkout → order fell, and only for card payments.\nHand it to the owner with the evidence: Product and Payments look at the checkout change that shipped that week.\n\nWithout the tree, “orders are down” turns into a meeting where every team explains why it isn’t them. With it, the drop has an address."
+  },
+  {
+    "objectID": "posts/metric-tree/index.html#takeaways",
+    "href": "posts/metric-tree/index.html#takeaways",
+    "title": "Designing a Metric Tree for a Food-Delivery App",
+    "section": "Takeaways",
+    "text": "Takeaways\n\nPick a North Star that measures delivered value, not activity or gross revenue.\nBreak it into branches that multiply back to the top, and give every leaf an owner.\nGuardrails keep teams from winning their metric at the business’s expense.\nWrite the definitions down. A tree with fuzzy definitions just moves the arguments."
   }
 ]
