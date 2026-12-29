@@ -13,7 +13,7 @@ toc-depth: 2
 ---
 
 ::: {.sp-hero}
-[MGTA 457 · Business Intelligence Systems · Team of 2]{.sp-kicker}
+[MGTA 457 · Business Intelligence Systems]{.sp-kicker}
 
 [Is the business growing, and where is the growth coming from? First, make sure the numbers are right.]{.sp-question}
 

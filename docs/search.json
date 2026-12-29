@@ -627,7 +627,7 @@
     "href": "projects/project7/index.html",
     "title": "Retail BI Pipeline on Databricks",
     "section": "",
-    "text": "MGTA 457 · Business Intelligence Systems · Team of 2\nIs the business growing, and where is the growth coming from? First, make sure the numbers are right.\n\n\n2.6M transaction lines\n\n\n+6.6% revenue growth, same season\n\n\n48 cleaning rules\n\n\n57/57 automated checks passed\n\n\n\nDatabricks Delta Lake Unity Catalog SQL Python AI/BI Dashboard Genie"
+    "text": "MGTA 457 · Business Intelligence Systems\nIs the business growing, and where is the growth coming from? First, make sure the numbers are right.\n\n\n2.6M transaction lines\n\n\n+6.6% revenue growth, same season\n\n\n48 cleaning rules\n\n\n57/57 automated checks passed\n\n\n\nDatabricks Delta Lake Unity Catalog SQL Python AI/BI Dashboard Genie"
   },
   {
     "objectID": "projects/project7/index.html#at-a-glance",
