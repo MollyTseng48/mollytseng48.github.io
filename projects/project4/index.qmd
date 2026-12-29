@@ -194,9 +194,9 @@ Most flagged properties have a value that doesn't match their **building** size 
 
 ### Explaining every flag
 
-![](images/heatmap_top30.png){fig-alt="Heatmap of absolute z-scores for the top 30 properties across 29 variables"}
+![](images/heatmap_top30.png){fig-alt="Heatmap of absolute z-scores for the top 30 properties across 29 variables; ranks 19 to 29 are identical condo units and are shown as one row"}
 
-A score alone isn't actionable, so investigators also get this heatmap. Each row is a flagged property and each bright cell is a variable that is far from normal. The row tells the investigator *what* to check. Rows #19–29 share the same pattern: a cluster of condo units in one Manhattan building all recorded with a market value of **$18**. One data-entry error repeated across many units shows up as a block of identical rows.
+A score alone isn't actionable, so investigators also get this heatmap. Each row is a flagged property and each bright cell is a variable that is far from normal. The row tells the investigator *what* to check. The row labeled **#19–29** stands for 11 condo units in one Manhattan building, all recorded with a market value of **$18**. Their scores and patterns are identical, so they are shown as a single row: one data-entry error repeated across many units.
 
 ### What the top of the list looks like
 
