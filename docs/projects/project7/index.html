@@ -262,19 +262,31 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="the-pipeline" class="level2">
 <h2 class="anchored" data-anchor-id="the-pipeline">The Pipeline</h2>
-<div class="lake">
-  <div class="lake-col lake-raw"><div class="lake-h">Raw<small>8 CSV files</small></div>
-    <ul><li>Never edited</li></ul></div>
-  <div class="lake-col lake-bronze"><div class="lake-h">Bronze<small>as received</small></div>
-    <ul><li>All fields as text</li><li>+ source &amp; batch ID</li></ul></div>
-  <div class="lake-col lake-silver"><div class="lake-h">Silver<small>clean</small></div>
-    <ul><li>Typed &amp; deduped</li><li>Issues flagged</li><li>MERGE loads</li></ul></div>
-  <div class="lake-col lake-gold"><div class="lake-h">Gold<small>model</small></div>
-    <ul><li>Star schema</li><li>7 report tables</li></ul></div>
-  <div class="lake-col lake-dash"><div class="lake-h">Dashboard<small>AI/BI + Genie</small></div>
-    <ul><li>3 pages</li><li>Live SQL</li></ul></div>
-</div>
-<div class="lake-qa"><b>QA tables at every layer:</b> rejected rows · cleaning audits · test results · reconciliation</div>
+<div class="flow-wrap"><svg class="flow" viewbox="0 0 862 330" role="img" aria-label="Pipeline flowchart: raw CSV files are ingested into Bronze, cleaned and merged into Silver, modeled into Gold, and served to the dashboard. Invalid rows from Silver go to a quarantine table. QA checks run on Bronze, Silver and Gold.">
+<defs><marker id="ah" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="7" markerheight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5f5e5a"></path></marker>
+<marker id="ahr" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="7" markerheight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0502e"></path></marker></defs>
+<g><rect x="12" y="40" width="118" height="104" rx="10" fill="#fff" stroke="#e3ddd1"></rect>
+<path d="M12 50 a10 10 0 0 1 10 -10 h98 a10 10 0 0 1 10 10 v26 h-118z" fill="#5d6673"></path>
+<text x="23" y="58" class="fh">Raw files</text><text x="23" y="71" class="fs">8 CSVS</text>
+<text x="23" y="102" class="fb">Landing volume</text><text x="23" y="122" class="fb">Never edited</text></g><g><rect x="192" y="40" width="118" height="104" rx="10" fill="#fff" stroke="#e3ddd1"></rect>
+<path d="M192 50 a10 10 0 0 1 10 -10 h98 a10 10 0 0 1 10 10 v26 h-118z" fill="#9c5a2e"></path>
+<text x="203" y="58" class="fh">Bronze</text><text x="203" y="71" class="fs">AS RECEIVED</text>
+<text x="203" y="102" class="fb">All fields as text</text><text x="203" y="122" class="fb">+ source, batch</text></g><g><rect x="372" y="40" width="118" height="104" rx="10" fill="#fff" stroke="#e3ddd1"></rect>
+<path d="M372 50 a10 10 0 0 1 10 -10 h98 a10 10 0 0 1 10 10 v26 h-118z" fill="#6f7c8c"></path>
+<text x="383" y="58" class="fh">Silver</text><text x="383" y="71" class="fs">CLEAN</text>
+<text x="383" y="102" class="fb">Typed, deduped</text><text x="383" y="122" class="fb">Issues flagged</text></g><g><rect x="552" y="40" width="118" height="104" rx="10" fill="#fff" stroke="#e3ddd1"></rect>
+<path d="M552 50 a10 10 0 0 1 10 -10 h98 a10 10 0 0 1 10 10 v26 h-118z" fill="#a57a1f"></path>
+<text x="563" y="58" class="fh">Gold</text><text x="563" y="71" class="fs">MODEL</text>
+<text x="563" y="102" class="fb">Star schema</text><text x="563" y="122" class="fb">7 report tables</text></g><g><rect x="732" y="40" width="118" height="104" rx="10" fill="#fff" stroke="#e3ddd1"></rect>
+<path d="M732 50 a10 10 0 0 1 10 -10 h98 a10 10 0 0 1 10 10 v26 h-118z" fill="#1f3a5f"></path>
+<text x="743" y="58" class="fh">Dashboard</text><text x="743" y="71" class="fs">AI/BI + GENIE</text>
+<text x="743" y="102" class="fb">3 pages</text><text x="743" y="122" class="fb">Live SQL</text></g><line x1="135" y1="96" x2="186" y2="96" class="ar" marker-end="url(#ah)"></line><text x="161.0" y="88" class="al" text-anchor="middle">ingest</text><line x1="315" y1="96" x2="366" y2="96" class="ar" marker-end="url(#ah)"></line><text x="341.0" y="76" class="al" text-anchor="middle">clean</text><text x="341.0" y="88" class="al" text-anchor="middle">+ MERGE</text><line x1="495" y1="96" x2="546" y2="96" class="ar" marker-end="url(#ah)"></line><text x="521.0" y="88" class="al" text-anchor="middle">model</text><line x1="675" y1="96" x2="726" y2="96" class="ar" marker-end="url(#ah)"></line><text x="701.0" y="88" class="al" text-anchor="middle">serve</text>
+<line x1="431.0" y1="148" x2="431.0" y2="190" class="ar ar-r" marker-end="url(#ahr)"></line><text x="439.0" y="174" class="al al-r">invalid rows</text>
+<rect x="372" y="194" width="118" height="44" rx="8" fill="#fbe9e4" stroke="#e7b9ab"></rect><text x="431.0" y="213" class="fq" text-anchor="middle">Quarantine</text><text x="431.0" y="229" class="fs2" text-anchor="middle">kept with a reason</text>
+<line x1="251.0" y1="146" x2="251.0" y2="270" class="dash"></line><line x1="431.0" y1="240" x2="431.0" y2="270" class="dash"></line><line x1="611.0" y1="146" x2="611.0" y2="270" class="dash"></line>
+<rect x="192" y="272" width="478" height="44" rx="8" fill="#eef5f0" stroke="#cfe3d6"></rect>
+<text x="431.0" y="291" class="fqa" text-anchor="middle">QA checks: 6/6 Silver · 8/8 MERGE · 43/43 Gold</text><text x="431.0" y="307" class="fs2" text-anchor="middle">a run fails if a critical check fails</text>
+</svg></div>
 <section id="data-quality-flag-dont-delete" class="level3">
 <h3 class="anchored" data-anchor-id="data-quality-flag-dont-delete">Data quality: flag, don’t delete</h3>
 <p><a href="images/data_quality.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7"><img src="images/data_quality.png" class="img-fluid" alt="Records affected by each profiling finding, log scale: missing product size 30,607; fuel and misc lines 28,109; extremely large quantities 23,101; zero quantity and sales 14,428; quantity but no sales 4,451; households without demographics 1,699; sales without quantity 38; missing category 15; positive discounts 10."></a></p>

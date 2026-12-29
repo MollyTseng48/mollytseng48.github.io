@@ -148,3 +148,18 @@ main table td.best, main table .best { color: var(--sp-accent); font-weight: 600
 main h3 { font-size: 1.15rem; margin-top: 2.2rem; }
 .cap { font-size: .92rem; color: var(--sp-ink2); margin: -.4rem 0 1.4rem; }
 @media (max-width: 760px) { .sp-cards.three { grid-template-columns: 1fr; } }
+
+/* pipeline flowchart (SVG) */
+.flow-wrap { overflow-x: auto; margin: 1rem 0 1.6rem; background: #fff; border: 1px solid var(--sp-line); border-radius: 12px; padding: .6rem; }
+.flow { display: block; width: 100%; min-width: 620px; height: auto; font-family: Inter, system-ui, sans-serif; }
+.flow .fh { font-size: 14px; font-weight: 600; fill: #fff; }
+.flow .fs { font-size: 8.5px; letter-spacing: .08em; fill: #fff; opacity: .85; }
+.flow .fb { font-size: 11.5px; fill: #3d3d3a; }
+.flow .ar { stroke: #5f5e5a; stroke-width: 1.6; }
+.flow .ar-r { stroke: #c0502e; }
+.flow .al { font-size: 10px; fill: #5f5e5a; }
+.flow .al-r { fill: #a0402a; }
+.flow .dash { stroke: #8fb59c; stroke-width: 1.3; stroke-dasharray: 4 3; }
+.flow .fq { font-size: 12px; font-weight: 600; fill: #a0402a; }
+.flow .fqa { font-size: 12px; font-weight: 600; fill: #1f4a33; }
+.flow .fs2 { font-size: 10px; fill: #5f5e5a; }
