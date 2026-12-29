@@ -45,7 +45,7 @@ resources:
     <div class="h-label"><span>01</span>About</div>
     <div class="h-about-body">
       <p class="h-pull">I started in accounting, where a number that doesn't tie out is a problem. I still work that way, just with bigger data.</p>
-      <p>My first data was a ledger: 30+ accounts that had to reconcile to the cent. Audit work at KPMG taught me to ask where every number came from. Then I crossed over to analytics: cleaning 500K social posts to benchmark beauty brands, building Tableau dashboards on housing prices, and modeling churn for a food-delivery app.</p>
+      <p>My first data was a ledger: 30+ accounts that had to reconcile to the cent, and I was the intern who couldn't let even a small gap go. Audit work at KPMG turned that into a habit of asking where every number came from. Somewhere along the way I realized I cared more about <em>why</em> the numbers moved than about closing the books, so I crossed over to analytics: cleaning 500K social posts to benchmark beauty brands, building Tableau dashboards on housing prices, and modeling churn for a food-delivery app.</p>
       <p>Now I'm finishing an MS in Business Analytics at UC San Diego, working on both halves of the job: <strong>pipelines and dashboards people can trust</strong>, and <strong>experiments and models that tell them what to do next</strong>.</p>
 <style>
 .h-about-body p strong { color: var(--ink); font-weight: 600; }
