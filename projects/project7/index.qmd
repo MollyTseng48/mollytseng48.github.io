@@ -60,7 +60,7 @@ only week numbers 1–102, and households joined over weeks 1–20
 [MY ROLE]{.n}
 [Pipeline + QA]{.t}
 
-Bronze, Silver, profiling, cleaning, MERGE and tests. Ben Hsu built Gold and the dashboard.
+I built the pipeline end to end: Bronze, profiling, Silver cleaning, incremental MERGE and the QA tests.
 :::
 :::
 
@@ -121,8 +121,6 @@ Bronze, Silver, profiling, cleaning, MERGE and tests. Ben Hsu built Gold and the
 .wf-nb{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:#fff;background:var(--c,#5d6673);padding:.12rem .45rem;border-radius:4px;letter-spacing:.04em}
 .wf-layer{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--c,#5d6673)}
 .wf-title{font-size:1rem;font-weight:600;color:var(--ink);flex-basis:100%;margin-top:.1rem}
-.wf-own{margin-left:auto;font-size:.66rem;padding:.1rem .5rem;border-radius:99px;border:1px solid #c9a75e;color:#8a6516;background:#fbf3e2}
-.wf-own.ben{background:#fff;border-color:#cfd3d8;color:#6b7280}
 .wf-main p{margin:.15rem 0 .55rem;font-size:.86rem;line-height:1.55;color:var(--ink2)}
 .wf-out{font-size:.8rem;color:var(--ink);background:#f6f4ef;border-radius:6px;padding:.4rem .6rem;line-height:1.45}
 .wf-out b{font-weight:600;color:var(--c,#5d6673);margin-right:.35rem;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase}
@@ -155,14 +153,12 @@ Bronze, Silver, profiling, cleaning, MERGE and tests. Ben Hsu built Gold and the
 </style>
 <div class="wf" role="figure" aria-label="Data warehousing flowchart, from raw dunnhumby CSV files through Bronze, profiling, Silver, incremental MERGE and Gold to the dashboard, with quarantine and QA checks at each layer">
 <div class="wf-legend">
- <span><i style="background:#fbf3e2;border:1px solid #c9a75e"></i>Built by me</span>
- <span><i style="background:#fff;border:1px solid #cfd3d8"></i>Built by teammate (Ben Hsu)</span>
  <span><i style="background:#eef5f0;border:1px solid #cfe3d6"></i>QA check</span>
  <span><i style="background:#fbe9e4;border:1px solid #ecc2b5"></i>Rejected rows</span>
 </div>
 
 <div class="wf-row"><div class="wf-main" style="--c:#5d6673">
- <div class="wf-hd"><span class="wf-nb">00</span><span class="wf-layer">Source &amp; setup</span><span class="wf-own">Me</span><span class="wf-title">Land the raw files</span></div>
+ <div class="wf-hd"><span class="wf-nb">00</span><span class="wf-layer">Source &amp; setup</span><span class="wf-title">Land the raw files</span></div>
  <p>dunnhumby's <i>The Complete Journey</i>: 8 CSV files covering transactions, products, household demographics, campaigns, coupons and in-store promotions.</p>
  <div class="wf-out"><b>Output</b>Files uploaded to a Unity Catalog landing volume; Bronze, Silver, Gold and QA schemas created</div>
 </div><div class="wf-side"><div class="wf-note wf-gray"><b>Serverless notebooks</b>Each step is one notebook, run in a fixed order (00 → 05b)</div></div></div>
@@ -170,7 +166,7 @@ Bronze, Silver, profiling, cleaning, MERGE and tests. Ben Hsu built Gold and the
 <div class="wf-arrow"><div><span>01 · ingest</span></div><div></div></div>
 
 <div class="wf-row"><div class="wf-main" style="--c:#9c5a2e">
- <div class="wf-hd"><span class="wf-nb">01</span><span class="wf-layer">Bronze</span><span class="wf-own">Me</span><span class="wf-title">Store exactly what arrived</span></div>
+ <div class="wf-hd"><span class="wf-nb">01</span><span class="wf-layer">Bronze</span><span class="wf-title">Store exactly what arrived</span></div>
  <p>Every business column is loaded as text, so a bad value can never break the load. Three tracking columns are added to each row: source file, ingestion time and batch ID.</p>
  <div class="wf-out"><b>Output</b>8 Bronze tables, including 2,595,732 transaction lines</div>
 </div><div class="wf-side"><div class="wf-note wf-gray"><b>Never edited</b>Bronze is the permanent record, so any later step can be rebuilt from it</div></div></div>
@@ -178,7 +174,7 @@ Bronze, Silver, profiling, cleaning, MERGE and tests. Ben Hsu built Gold and the
 <div class="wf-arrow"><div><span>02 · profile</span></div><div></div></div>
 
 <div class="wf-row"><div class="wf-main" style="--c:#5b5f97">
- <div class="wf-hd"><span class="wf-nb">02</span><span class="wf-layer">Profiling</span><span class="wf-own">Me</span><span class="wf-title">Find the problems before fixing them</span></div>
+ <div class="wf-hd"><span class="wf-nb">02</span><span class="wf-layer">Profiling</span><span class="wf-title">Find the problems before fixing them</span></div>
  <p>Checked missing values, key uniqueness, data types, distributions, financial precision, links between tables and business-rule violations.</p>
  <div class="wf-out"><b>Output</b>18 data quality findings → 48 documented cleaning rules</div>
 </div><div class="wf-side"></div></div>
@@ -186,7 +182,7 @@ Bronze, Silver, profiling, cleaning, MERGE and tests. Ben Hsu built Gold and the
 <div class="wf-arrow"><div><span>03 · clean</span></div><div></div></div>
 
 <div class="wf-row"><div class="wf-main" style="--c:#6f7c8c">
- <div class="wf-hd"><span class="wf-nb">03</span><span class="wf-layer">Silver</span><span class="wf-own">Me</span><span class="wf-title">Clean, typed and flagged</span></div>
+ <div class="wf-hd"><span class="wf-nb">03</span><span class="wf-layer">Silver</span><span class="wf-title">Clean, typed and flagged</span></div>
  <p>Cast types, trim and standardize text, and remove duplicates on business keys. Unusual rows (fuel lines, zero-quantity rows, extreme quantities) are <b>flagged, not deleted</b>, so each KPI decides what to include.</p>
  <div class="wf-out"><b>Output</b>100% of rows kept · 0 type-conversion failures · 0 duplicate keys</div>
 </div><div class="wf-side">
@@ -197,7 +193,7 @@ Bronze, Silver, profiling, cleaning, MERGE and tests. Ben Hsu built Gold and the
 <div class="wf-arrow"><div><span>04 · incremental load</span></div><div></div></div>
 
 <div class="wf-row"><div class="wf-main" style="--c:#2f6f73">
- <div class="wf-hd"><span class="wf-nb">04</span><span class="wf-layer">Version-aware MERGE</span><span class="wf-own">Me</span><span class="wf-title">Load new data without reloading everything</span></div>
+ <div class="wf-hd"><span class="wf-nb">04</span><span class="wf-layer">Version-aware MERGE</span><span class="wf-title">Load new data without reloading everything</span></div>
  <p>Each incoming row is matched on basket ID + product ID. Event time, arrival time, batch ID and record version are tracked separately, so late and out-of-order data is safe.</p>
  <div class="wf-chips"><span>new key<em class="i">INSERT</em></span><span>newer version<em class="u">UPDATE</em></span><span>same or older<em class="x">IGNORE</em></span><span>invalid<em class="q">QUARANTINE</em></span></div>
  <div class="wf-out"><b>Output</b>Production run: 2,595,732 rows · 0 duplicate keys · $0.00 difference · 0 changes on rerun</div>
@@ -208,7 +204,7 @@ Bronze, Silver, profiling, cleaning, MERGE and tests. Ben Hsu built Gold and the
 <div class="wf-arrow"><div><span>05 · model</span></div><div></div></div>
 
 <div class="wf-row"><div class="wf-main" style="--c:#a57a1f">
- <div class="wf-hd"><span class="wf-nb">05</span><span class="wf-layer">Gold</span><span class="wf-own ben">Ben</span><span class="wf-title">Model for questions, define KPIs once</span></div>
+ <div class="wf-hd"><span class="wf-nb">05</span><span class="wf-layer">Gold</span><span class="wf-title">Model for questions, define KPIs once</span></div>
  <p>A star schema with 3 dimensions (product, household, week), 3 facts at different grains (sales line, basket, household-week) and 2 reference tables. Business rules apply here, e.g. revenue excludes fuel, gift cards and coupons.</p>
  <div class="wf-out"><b>Output</b>7 reporting marts, one for each dashboard question</div>
 </div><div class="wf-side">
@@ -218,7 +214,7 @@ Bronze, Silver, profiling, cleaning, MERGE and tests. Ben Hsu built Gold and the
 <div class="wf-arrow"><div><span>05b · serve</span></div><div></div></div>
 
 <div class="wf-row"><div class="wf-main" style="--c:#1f3a5f">
- <div class="wf-hd"><span class="wf-nb">05b</span><span class="wf-layer">Dashboard</span><span class="wf-own ben">Ben</span><span class="wf-title">Answer the business questions</span></div>
+ <div class="wf-hd"><span class="wf-nb">05b</span><span class="wf-layer">Dashboard</span><span class="wf-title">Answer the business questions</span></div>
  <p>A 3-page Databricks AI/BI dashboard on a live SQL warehouse: Performance, Growth and Retention. Genie answers questions in plain English, and <code>ai_query</code> labels each basket's shopping mission.</p>
  <div class="wf-out"><b>Output</b>Numbers always match the latest pipeline run</div>
 </div><div class="wf-side"><div class="wf-note wf-gray"><b>Fallback</b>A saved extract keeps the dashboard working if the warehouse is down</div></div></div>
@@ -313,4 +309,4 @@ Who to win back
 - No calendar dates, so seasons are matched by week number.
 - Demographics cover only 32% of households.
 
-*With Ben Hsu, MGTA 457, UC San Diego. Charts rebuilt in Python from the raw data; revenue matches the pipeline within 0.03%.*
+*Team project, MGTA 457, UC San Diego. Charts rebuilt in Python from the raw data; revenue matches the pipeline within 0.03%.*
