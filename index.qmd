@@ -137,7 +137,7 @@ resources:
       <li>
         <span class="h-exp-date">Mar – Jun 2026<small class="h-exp-place">La Jolla, CA</small></span>
         <div><h4>Data Scientist</h4><span class="h-exp-org"><a href="https://foodmandu.com/" target="_blank" rel="noopener">Foodmandu Co., Ltd.</a> <span class="h-exp-note">· Capstone Project</span></span>
-        <p>Predicted customer churn and helped design win-back campaigns for a food-delivery app.</p></div>
+        <p>Built an XGBoost churn model and K-Means customer segments to target win-back campaigns for a food-delivery app.</p></div>
       </li>
       <li>
         <span class="h-exp-date">Jul 2024 – Feb 2025<small class="h-exp-place">Taipei</small></span>
