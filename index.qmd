@@ -92,35 +92,7 @@ resources:
 
 <section class="h-section">
   <div class="h-wrap">
-    <div class="h-label"><span>03</span>Toolkit</div>
-    <div class="h-skills">
-      <div class="h-skill">
-        <i class="bi bi-database"></i>
-        <h4>Programming &amp; data</h4>
-        <p>Python · SQL · PostgreSQL · Snowflake · R · Git</p>
-      </div>
-      <div class="h-skill">
-        <i class="bi bi-diagram-3"></i>
-        <h4>Data engineering</h4>
-        <p>Databricks · Delta Lake · Spark · ETL pipelines · Dimensional modeling · AWS</p>
-      </div>
-      <div class="h-skill">
-        <i class="bi bi-bar-chart-line"></i>
-        <h4>Analytics &amp; BI</h4>
-        <p>Tableau · Power BI · Streamlit · Excel · Segmentation · Churn analysis</p>
-      </div>
-      <div class="h-skill">
-        <i class="bi bi-cpu"></i>
-        <h4>ML &amp; statistics</h4>
-        <p>scikit-learn · XGBoost · LightGBM · A/B testing · Causal inference · Uplift modeling</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="h-section h-section-alt">
-  <div class="h-wrap">
-    <div class="h-label"><span>04</span>Experience</div>
+    <div class="h-label"><span>03</span>Experience</div>
     <ol class="h-exp">
       <li>
         <span class="h-exp-date">Jun – Sep 2026</span>
@@ -148,6 +120,46 @@ resources:
         <p>Reconciled 30+ GL accounts, ran monthly variance analysis, and validated 100+ daily futures transactions across 5 currencies.</p></div>
       </li>
     </ol>
+  </div>
+</section>
+
+<section class="h-section h-section-alt">
+  <div class="h-wrap">
+    <div class="h-label"><span>04</span>Toolkit</div>
+    <style>
+.h-proof { list-style: none; margin: 1.1rem 0 0; padding: .9rem 0 0; border-top: 1px dashed rgba(184,146,74,.45); }
+.h-proof li { margin: 0 0 .35rem; font-size: .84rem; line-height: 1.45; }
+.h-proof .h-proof-h { font-family: 'JetBrains Mono', monospace; font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: .5rem; }
+.h-proof a { color: var(--ink); text-decoration: none; border-bottom: 1px solid transparent; }
+.h-proof a:hover { border-bottom-color: var(--gold); }
+.h-proof a span { color: var(--gold); }
+</style>
+    <div class="h-skills">
+      <div class="h-skill">
+        <i class="bi bi-database"></i>
+        <h4>Programming &amp; data</h4>
+        <p>Python · SQL · PostgreSQL · Snowflake · R · Git</p>
+        <ul class="h-proof"><li class="h-proof-h">See it in</li><li><a href="projects/project6/index.html">Marketplace Growth <span>→</span></a></li><li><a href="projects/project3/index.html">Spotify Hit Prediction <span>→</span></a></li></ul>
+      </div>
+      <div class="h-skill">
+        <i class="bi bi-diagram-3"></i>
+        <h4>Data engineering</h4>
+        <p>Databricks · Delta Lake · Spark · ETL pipelines · Dimensional modeling · AWS</p>
+        <ul class="h-proof"><li class="h-proof-h">See it in</li><li><a href="projects/project7/index.html">Retail BI Pipeline <span>→</span></a></li><li><a href="projects/project6/index.html">Marketplace Growth <span>→</span></a></li></ul>
+      </div>
+      <div class="h-skill">
+        <i class="bi bi-bar-chart-line"></i>
+        <h4>Analytics &amp; BI</h4>
+        <p>Tableau · Power BI · Streamlit · Excel · Segmentation · Churn analysis</p>
+        <ul class="h-proof"><li class="h-proof-h">See it in</li><li><a href="projects/project6/index.html">Marketplace dashboard <span>→</span></a></li><li><a href="posts/dau-drop/index.html">DAU drop case <span>→</span></a></li><li><a href="posts/metric-tree/index.html">Metric tree <span>→</span></a></li></ul>
+      </div>
+      <div class="h-skill">
+        <i class="bi bi-cpu"></i>
+        <h4>ML &amp; statistics</h4>
+        <p>scikit-learn · XGBoost · LightGBM · A/B testing · Causal inference · Uplift modeling</p>
+        <ul class="h-proof"><li class="h-proof-h">See it in</li><li><a href="projects/project5/index.html">Credit Card Fraud <span>→</span></a></li><li><a href="projects/project4/index.html">NYC Property Fraud <span>→</span></a></li><li><a href="posts/hw1-ab-testing/index.html">A/B test analysis <span>→</span></a></li></ul>
+      </div>
+    </div>
   </div>
 </section>
 
