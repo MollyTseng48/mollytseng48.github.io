@@ -44,9 +44,16 @@ resources:
   <div class="h-wrap h-about">
     <div class="h-label"><span>01</span>About</div>
     <div class="h-about-body">
-      <p class="h-pull">I care about numbers that reconcile: clean inputs, clear metric definitions, and checks that catch problems before a stakeholder does.</p>
-      <p>I'm finishing my MS in Business Analytics at UC San Diego's Rady School of Management, after an undergraduate degree in accounting. I've worked as a data analyst in marketing analytics and real estate, and my projects span both sides of the work: SQL and Databricks pipelines on the analytics side, and A/B testing, uplift modeling, causal inference and machine learning on the product data science side.</p>
-      <p>What I enjoy most is turning a vague business question into a measurable one, and then into a decision.</p>
+      <p class="h-pull">I started in accounting, where a number that doesn't tie out is a problem. I still work that way, just with bigger data.</p>
+      <p>My first data was a ledger: 30+ accounts that had to reconcile to the cent. Audit work at KPMG taught me to ask where every number came from. Then I crossed over to analytics: cleaning 500K social posts to benchmark beauty brands, building Tableau dashboards on housing prices, and modeling churn for a food-delivery app.</p>
+      <p>Now I'm finishing an MS in Business Analytics at UC San Diego, working on both halves of the job: <strong>pipelines and dashboards people can trust</strong>, and <strong>experiments and models that tell them what to do next</strong>.</p>
+      <ol class="h-path" aria-label="Career path">
+        <li><b>2022</b><span>Finance</span><em>President Securities</em></li>
+        <li><b>2023</b><span>Audit</span><em>KPMG</em></li>
+        <li><b>2024</b><span>Marketing analytics</span><em>Big Data Co.</em></li>
+        <li><b>2025</b><span>MS Business Analytics</span><em>UC San Diego</em></li>
+        <li><b>2026</b><span>Product DS &amp; real estate data</span><em>Foodmandu · IDX</em></li>
+      </ol>
     </div>
   </div>
 </section>
