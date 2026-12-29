@@ -99,3 +99,45 @@ main table td.best, main table .best { color: var(--sp-accent); font-weight: 600
 .sp-qa .sp-stat { background: var(--sp-accent-soft); border: 1px solid var(--sp-line); }
 .sp-qa .sp-stat .v { color: var(--sp-accent); }
 .sp-qa .sp-stat .l { color: var(--sp-ink2); }
+
+/* ---------- medallion architecture diagram (HTML, not a screenshot) ---------- */
+.lake { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .55rem; margin: 1.2rem 0 .6rem; }
+.lake-col { border-radius: 10px; overflow: hidden; border: 1px solid var(--sp-line); background: #fff; display: flex; flex-direction: column; }
+.lake-col > .lake-h { padding: .65rem .8rem; color: #fff; font-weight: 600; font-size: .92rem; position: relative; }
+.lake-col > .lake-h small { display: block; font-weight: 400; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; opacity: .8; margin-top: .1rem; }
+.lake-col ul { list-style: none; margin: 0; padding: .7rem .8rem .8rem; font-size: .8rem; line-height: 1.45; color: var(--sp-ink2); flex: 1; }
+.lake-col li { padding: .28rem 0; border-bottom: 1px dashed var(--sp-line); }
+.lake-col li:last-child { border-bottom: 0; }
+.lake-col li b { color: var(--sp-ink); font-weight: 600; }
+.lake-raw .lake-h { background: #5d6673; }
+.lake-bronze .lake-h { background: #9c5a2e; }
+.lake-silver .lake-h { background: #6f7c8c; }
+.lake-gold .lake-h { background: #a57a1f; }
+.lake-dash .lake-h { background: #1f3a5f; }
+.lake-qa { margin: 0 0 1.4rem; padding: .7rem 1rem; border-radius: 10px; background: #eef5f0; border: 1px solid #d3e6da; font-size: .84rem; color: #2f5a43; }
+.lake-qa b { color: #1f4a33; }
+.runorder { display: flex; flex-wrap: wrap; gap: .35rem; margin: .4rem 0 1.4rem; font-size: .78rem; }
+.runorder span { padding: .3rem .6rem; border-radius: 6px; background: #fff; border: 1px solid var(--sp-line); color: var(--sp-ink2); }
+.runorder span b { font-family: 'JetBrains Mono', monospace; font-weight: 400; color: var(--sp-accent); margin-right: .3rem; }
+
+/* ---------- MERGE decision rules ---------- */
+.merge-rules { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; margin: 1rem 0 1.2rem; }
+.merge-rules > div { background: #fff; border: 1px solid var(--sp-line); border-radius: 10px; padding: .8rem .9rem; font-size: .84rem; color: var(--sp-ink2); }
+.merge-rules .if { display: block; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--sp-ink2); margin-bottom: .3rem; }
+.merge-rules .then { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: .78rem; font-weight: 600; padding: .15rem .5rem; border-radius: 4px; margin-top: .45rem; }
+.then.q { background: #fbe9e4; color: #a0402a; } .then.i { background: #e6effa; color: #1f4f88; }
+.then.u { background: #e7f3ea; color: #2c6a3f; } .then.x { background: #eeeeec; color: #5f5e5a; }
+
+/* key-number strip used inside findings */
+.kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; margin: 1rem 0 1.4rem; }
+.kpi-row > div { background: #fff; border: 1px solid var(--sp-line); border-radius: 10px; padding: .8rem .9rem; }
+.kpi-row .v { display: block; font-size: 1.45rem; font-weight: 600; color: var(--sp-ink); line-height: 1.1; }
+.kpi-row .v.up { color: #1f5a9e; } .kpi-row .v.down { color: #a0402a; }
+.kpi-row .l { display: block; font-size: .76rem; color: var(--sp-ink2); margin-top: .25rem; line-height: 1.35; }
+
+@media (max-width: 760px) {
+  .lake, .merge-rules, .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 460px) {
+  .lake, .merge-rules, .kpi-row { grid-template-columns: minmax(0, 1fr); }
+}
