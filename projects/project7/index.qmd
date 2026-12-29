@@ -13,7 +13,7 @@ toc-depth: 2
 ---
 
 ::: {.sp-hero}
-[MGTA 457 · Business Intelligence Systems]{.sp-kicker}
+[Data Warehousing · Business Intelligence · Retail Analytics]{.sp-kicker}
 
 [Is the business growing, and where is the growth coming from? First, make sure the numbers are right.]{.sp-question}
 
@@ -309,4 +309,4 @@ Who to win back
 - No calendar dates, so seasons are matched by week number.
 - Demographics cover only 32% of households.
 
-*Team project, MGTA 457, UC San Diego. Charts rebuilt in Python from the raw data; revenue matches the pipeline within 0.03%.*
+*Team project. Charts rebuilt in Python from the raw data; revenue matches the pipeline within 0.03%.*
