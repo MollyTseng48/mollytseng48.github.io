@@ -8,7 +8,7 @@
 
 <meta name="author" content="Molly Tseng">
 <meta name="dcterms.date" content="2026-12-09">
-<meta name="description" content="Medallion pipeline, version-aware Delta MERGE and 57 automated checks on Dunnhumby’s The Complete Journey. A season-matched comparison shows 6.6% revenue growth driven by bigger baskets, not more trips.">
+<meta name="description" content="Medallion pipeline, version-aware Delta MERGE and 57 automated checks on Dunnhumby’s The Complete Journey. Season-matched revenue grew 6.6%, driven by bigger baskets.">
 
 <title>Retail BI Pipeline on Databricks – Molly Tseng</title>
 <style>
@@ -131,19 +131,13 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul class="collapse">
-  <li><a href="#at-a-glance" id="toc-at-a-glance" class="nav-link active" data-scroll-target="#at-a-glance">At a Glance</a></li>
-  <li><a href="#the-problem" id="toc-the-problem" class="nav-link" data-scroll-target="#the-problem">The Problem</a></li>
-  <li><a href="#my-role" id="toc-my-role" class="nav-link" data-scroll-target="#my-role">My Role</a></li>
+  <li><a href="#the-data" id="toc-the-data" class="nav-link active" data-scroll-target="#the-data">The Data</a></li>
   <li><a href="#what-the-data-shows" id="toc-what-the-data-shows" class="nav-link" data-scroll-target="#what-the-data-shows">What the Data Shows</a></li>
-  <li><a href="#architecture" id="toc-architecture" class="nav-link" data-scroll-target="#architecture">Architecture</a></li>
-  <li><a href="#data-quality-cleaning" id="toc-data-quality-cleaning" class="nav-link" data-scroll-target="#data-quality-cleaning">Data Quality &amp; Cleaning</a></li>
-  <li><a href="#defining-reliable-metrics" id="toc-defining-reliable-metrics" class="nav-link" data-scroll-target="#defining-reliable-metrics">Defining Reliable Metrics</a></li>
-  <li><a href="#incremental-processing-with-merge" id="toc-incremental-processing-with-merge" class="nav-link" data-scroll-target="#incremental-processing-with-merge">Incremental Processing with MERGE</a></li>
-  <li><a href="#quality-assurance" id="toc-quality-assurance" class="nav-link" data-scroll-target="#quality-assurance">Quality Assurance</a></li>
-  <li><a href="#gold-layer-data-model" id="toc-gold-layer-data-model" class="nav-link" data-scroll-target="#gold-layer-data-model">Gold Layer &amp; Data Model</a></li>
+  <li><a href="#the-pipeline" id="toc-the-pipeline" class="nav-link" data-scroll-target="#the-pipeline">The Pipeline</a></li>
+  <li><a href="#quality-checks" id="toc-quality-checks" class="nav-link" data-scroll-target="#quality-checks">Quality Checks</a></li>
+  <li><a href="#gold-data-model" id="toc-gold-data-model" class="nav-link" data-scroll-target="#gold-data-model">Gold Data Model</a></li>
   <li><a href="#dashboard" id="toc-dashboard" class="nav-link" data-scroll-target="#dashboard">Dashboard</a></li>
   <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
-  <li><a href="#tools" id="toc-tools" class="nav-link" data-scroll-target="#tools">Tools</a></li>
   </ul>
 </nav>
     </div>
@@ -153,7 +147,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Retail BI Pipeline on Databricks</h1>
-<p class="subtitle lead">A tested Bronze → Silver → Gold pipeline for 2.6M grocery transactions, and what the data shows about growth</p>
+<p class="subtitle lead">A tested Bronze → Silver → Gold pipeline for 2.6M grocery transactions, and what the data says about growth</p>
   <div class="quarto-categories">
     <div class="quarto-category">Data Engineering</div>
     <div class="quarto-category">Business Intelligence</div>
@@ -163,7 +157,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div>
   <div class="description">
-    Medallion pipeline, version-aware Delta MERGE and 57 automated checks on Dunnhumby’s The Complete Journey. A season-matched comparison shows 6.6% revenue growth driven by bigger baskets, not more trips.
+    Medallion pipeline, version-aware Delta MERGE and 57 automated checks on Dunnhumby’s The Complete Journey. Season-matched revenue grew 6.6%, driven by bigger baskets.
   </div>
 </div>
 
@@ -194,268 +188,178 @@ ul.task-list li input[type="checkbox"] {
 
 <div class="sp-hero">
 <p><span class="sp-kicker">MGTA 457 · Business Intelligence Systems · Team of 2</span></p>
-<p><span class="sp-question">Is the business growing, where is the growth coming from, and which households should we grow or win back? Before a dashboard can answer that, the numbers behind it have to be right.</span></p>
+<p><span class="sp-question">Is the business growing, and where is the growth coming from? First, make sure the numbers are right.</span></p>
 <div class="sp-stats">
 <div class="sp-stat">
 <p><span class="v">2.6M</span> <span class="l">transaction lines</span></p>
 </div>
 <div class="sp-stat">
-<p><span class="v">+6.6%</span> <span class="l">season-matched revenue growth</span></p>
+<p><span class="v">+6.6%</span> <span class="l">revenue growth, same season</span></p>
 </div>
 <div class="sp-stat">
-<p><span class="v">48</span> <span class="l">documented cleaning rules</span></p>
+<p><span class="v">48</span> <span class="l">cleaning rules</span></p>
 </div>
 <div class="sp-stat">
 <p><span class="v">57/57</span> <span class="l">automated checks passed</span></p>
 </div>
 </div>
 <div class="sp-tags">
-<p><span>Databricks</span> <span>Delta Lake</span> <span>Unity Catalog</span> <span>SQL</span> <span>Python</span> <span>Databricks AI/BI</span> <span>Genie</span></p>
+<p><span>Databricks</span> <span>Delta Lake</span> <span>Unity Catalog</span> <span>SQL</span> <span>Python</span> <span>AI/BI Dashboard</span> <span>Genie</span></p>
 </div>
 </div>
-<section id="at-a-glance" class="level2">
-<h2 class="anchored" data-anchor-id="at-a-glance">At a Glance</h2>
-<div class="sp-cards">
-<div class="sp-card">
-<p><span class="n">01</span> <span class="t">Growth came from bigger baskets</span></p>
-<p>Season-matched revenue grew 6.6%. Basket value rose 6.8% while trips per household slipped 1.3%: households bought more products per visit, not more visits.</p>
+<section id="the-data" class="level2">
+<h2 class="anchored" data-anchor-id="the-data">The Data</h2>
+<div class="sp-cards three">
+<div class="sp-card big">
+<p><span class="n">DATASET</span> <span class="t">2,500</span></p>
+<p>households, 102 weeks of grocery purchases (<a href="https://www.dunnhumby.com/source-files/">dunnhumby</a>)</p>
 </div>
-<div class="sp-card">
-<p><span class="n">02</span> <span class="t">Frequency separates winners from losers</span></p>
-<p>988 growing households made 63% more trips; 781 declining households made 48% fewer and gave back $417K. Visit frequency is the retention lever.</p>
+<div class="sp-card big">
+<p><span class="n">CHALLENGE</span> <span class="t">No dates</span></p>
+<p>only week numbers 1–102, and households joined over weeks 1–20</p>
 </div>
-<div class="sp-card">
-<p><span class="n">03</span> <span class="t">A pipeline you can rerun safely</span></p>
-<p>Bronze → Silver → Gold on Delta Lake, with a version-aware MERGE that handles new rows, corrections, late arrivals and replays. All 8 scenarios passed.</p>
-</div>
-<div class="sp-card">
-<p><span class="n">04</span> <span class="t">Reconciled to the cent</span></p>
-<p>Bronze, Silver and Gold all hold 2,595,732 lines and $8,057,463.08 in sales. 43 Gold checks must pass before a run completes.</p>
+<div class="sp-card big">
+<p><span class="n">MY ROLE</span> <span class="t">Pipeline + QA</span></p>
+<p>Bronze, Silver, profiling, cleaning, MERGE and tests. Ben Hsu built Gold and the dashboard.</p>
 </div>
 </div>
-</section>
-<section id="the-problem" class="level2">
-<h2 class="anchored" data-anchor-id="the-problem">The Problem</h2>
-<p><a href="https://www.dunnhumby.com/source-files/">The Complete Journey</a> from dunnhumby covers two years of grocery purchases by 2,500 households: 276K baskets of 92K products, plus promotion, coupon and demographic data.</p>
-<p>The business wants three views:</p>
-<ul>
-<li><strong>Business performance:</strong> sales and shopping trends over time</li>
-<li><strong>Growth opportunities:</strong> what is driving sales growth</li>
-<li><strong>Customer retention:</strong> which households are at risk</li>
-</ul>
-<p>The data makes this harder than it looks:</p>
-<ul>
-<li><strong>No calendar dates.</strong> Only relative day and week numbers (weeks 1–102) are available.</li>
-<li><strong>Staggered enrollment.</strong> Households joined the panel during weeks 1–20, so a naive “year 1 vs.&nbsp;year 2” comparison overstates growth.</li>
-<li><strong>Partial demographics.</strong> Only 801 of the 2,500 households (32%) have demographic data.</li>
-</ul>
-</section>
-<section id="my-role" class="level2">
-<h2 class="anchored" data-anchor-id="my-role">My Role</h2>
-<p>This was a two-person project with Ben Hsu. <strong>I built the data pipeline and its quality layer:</strong></p>
-<ul>
-<li>Environment setup: Unity Catalog, Bronze / Silver / Gold / QA schemas, landing volume</li>
-<li>Bronze ingestion of the source files with tracking metadata</li>
-<li>Data profiling: the 18 findings and 48 cleaning rules</li>
-<li>Silver cleaning, quarantine tables and cleaning audits</li>
-<li>Incremental test suite and the production version-aware MERGE</li>
-</ul>
-<p>Ben built the Gold layer, the dashboard and the Genie space, and each of us reviewed the other’s work. We did the EDA, insights and presentation together.</p>
 </section>
 <section id="what-the-data-shows" class="level2">
 <h2 class="anchored" data-anchor-id="what-the-data-shows">What the Data Shows</h2>
-<section id="comparing-like-with-like" class="level3">
-<h3 class="anchored" data-anchor-id="comparing-like-with-like">Comparing like with like</h3>
-<p><a href="images/weekly_trend.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="images/weekly_trend.png" class="img-fluid" alt="Line chart of weekly merchandise revenue for weeks 1 to 101. Revenue climbs from about $5K in week 1 to about $75K by week 20 while households enroll, then fluctuates between roughly $70K and $100K. Two shaded 29-week windows mark weeks 21–49 and 73–101."></a></p>
-<p>Weekly revenue climbs from <strong>$5K in week 1 to about $76K by week 21</strong>. That ramp is the panel filling up (87 households shopped in week 1, 1,294 in week 20), not the business growing. So every year-over-year number on this page compares two <strong>29-week windows at the same point in the year</strong>, after enrollment: weeks <strong>21–49</strong> vs.&nbsp;<strong>73–101</strong>. Week 102 is dropped because it’s a partial week.</p>
-<p>The comparison window changes the answer a lot:</p>
-<p><a href="images/naive_vs_matched.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="images/naive_vs_matched.png" class="img-fluid" alt="Grouped bars. Naive comparison: revenue +27.1%, trips per household +20.9%, basket value +5.9%. Season-matched comparison: revenue +6.6%, trips per household -1.3%, basket value +6.8%."></a></p>
-<p>A naive first-half vs.&nbsp;second-half split shows <strong>+27% revenue</strong> and <strong>+21% more trips per household</strong>. Almost all of that is the enrollment ramp. Once the windows are matched, trip frequency is flat to slightly down.</p>
+<section id="the-first-20-weeks-arent-growth" class="level3">
+<h3 class="anchored" data-anchor-id="the-first-20-weeks-arent-growth">1 · The first 20 weeks aren’t growth</h3>
+<p><a href="images/weekly_trend.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="images/weekly_trend.png" class="img-fluid" alt="Weekly merchandise revenue for weeks 1–101. Revenue climbs from about $5K to $76K over weeks 1–20 while households enroll, then stays between about $70K and $100K. Shaded windows mark weeks 21–49 and 73–101."></a></p>
+<p><span class="cap">Households were still joining in weeks 1–20. So I compare the <strong>same 29 weeks</strong> in each year: weeks 21–49 vs.&nbsp;73–101.</span></p>
 </section>
-<section id="where-the-6.6-came-from" class="level3">
-<h3 class="anchored" data-anchor-id="where-the-6.6-came-from">Where the 6.6% came from</h3>
-<div class="kpi-row">
-<div>
-<p><span class="v up">+6.6%</span> <span class="l">merchandise revenue, $2.23M → $2.38M</span></p>
-</div>
-<div>
-<p><span class="v up">+1.2%</span> <span class="l">active households, 2,403 → 2,431</span></p>
-</div>
-<div>
-<p><span class="v down">−1.3%</span> <span class="l">trips per household, 32.1 → 31.7</span></p>
-</div>
-<div>
-<p><span class="v up">+6.8%</span> <span class="l">basket value, $28.95 → $30.91</span></p>
-</div>
-</div>
-<p><a href="images/growth_drivers.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="images/growth_drivers.png" class="img-fluid" alt="Horizontal bars of percent change between windows: merchandise revenue +6.6%, active households +1.2%, trips per household -1.3%, basket value +6.8%, products per basket +4.0%, spend per product +2.7%."></a></p>
-<p>Revenue = households × trips per household × basket value. Almost all of the growth sits in <strong>basket value (+6.8%)</strong>. That breaks down into <strong>4.0% more products per basket</strong> and <strong>2.7% more spend per product</strong>, so customers put more in the cart, and prices or the product mix moved up a little.</p>
-<p><a href="images/category_change.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="images/category_change.png" class="img-fluid" alt="Diverging bars of revenue change by category: frozen meat/meat dinners +$6.9K, soup +$5.5K, fluid milk +$5.1K, bag snacks +$3.7K, bread +$3.3K, dog food +$3.2K, bath tissue +$3.0K, coffee +$2.7K; soft drinks -$7.5K, chicken -$1.3K, beer -$1.2K, pork -$1.0K, cigarettes -$0.9K."></a></p>
-<p>No single category drives it. The eight biggest gainers add about <strong>$33K of the $147K</strong> increase. That fits the basket story: households added a few more everyday items (frozen meals, soup, milk, snacks) to each trip. <strong>Soft drinks</strong> are the one notable decline (−$7.5K).</p>
+<section id="a-naive-comparison-overstates-growth-4" class="level3">
+<h3 class="anchored" data-anchor-id="a-naive-comparison-overstates-growth-4">2 · A naive comparison overstates growth 4×</h3>
+<p><a href="images/naive_vs_matched.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="images/naive_vs_matched.png" class="img-fluid" alt="Naive comparison: revenue +27.1%, trips per household +20.9%, basket value +5.9%. Season-matched: revenue +6.6%, trips per household −1.3%, basket value +6.8%."></a></p>
+<p><span class="cap">Naive: <strong>+27%</strong>. Same-season: <strong>+6.6%</strong>.</span></p>
 </section>
-<section id="who-is-growing-and-who-is-slipping" class="level3">
-<h3 class="anchored" data-anchor-id="who-is-growing-and-who-is-slipping">Who is growing and who is slipping</h3>
-<p><a href="images/household_segments.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="images/household_segments.png" class="img-fluid" alt="Two bar charts for the 2,403 households active in weeks 21–49. Counts: growing 988, stable 583, declining 781, lapsed 51. Revenue change: growing +$554K, stable -$6K, declining -$417K, lapsed -$13K."></a></p>
-<p>Households active in the first window are grouped by how their spend changed (growing: more than +20%, declining: worse than −20%, lapsed: no purchase in the second window).</p>
-<p>The flat aggregate hides two opposite moves. <strong>988 growing households</strong> made <strong>63% more trips</strong> (21.8K → 35.7K) and added $554K. <strong>781 declining households</strong> made <strong>48% fewer trips</strong> (29.8K → 15.6K) and gave back <strong>$417K</strong>.</p>
+<section id="growth-came-from-bigger-baskets-not-more-trips" class="level3">
+<h3 class="anchored" data-anchor-id="growth-came-from-bigger-baskets-not-more-trips">3 · Growth came from bigger baskets, not more trips</h3>
+<p><a href="images/growth_drivers.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="images/growth_drivers.png" class="img-fluid" alt="Percent change between windows: revenue +6.6%, active households +1.2%, trips per household −1.3%, basket value +6.8%, products per basket +4.0%, spend per product +2.7%."></a></p>
+<p><span class="cap">Basket value <strong>+6.8%</strong>. Trips per household <strong>−1.3%</strong>.</span></p>
+</section>
+<section id="everyday-items-added-to-the-basket" class="level3">
+<h3 class="anchored" data-anchor-id="everyday-items-added-to-the-basket">4 · Everyday items added to the basket</h3>
+<p><a href="images/category_change.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="images/category_change.png" class="img-fluid" alt="Revenue change by category: frozen meat dinners +$6.9K, soup +$5.5K, milk +$5.1K, bag snacks +$3.7K, bread +$3.3K, dog food +$3.2K, bath tissue +$3.0K, coffee +$2.7K; soft drinks −$7.5K, chicken −$1.3K, beer −$1.2K, pork −$1.0K, cigarettes −$0.9K."></a></p>
+<p><span class="cap">Frozen meals, soup, milk and snacks grew. Soft drinks fell.</span></p>
+</section>
+<section id="visit-frequency-decides-who-grows-and-who-slips" class="level3">
+<h3 class="anchored" data-anchor-id="visit-frequency-decides-who-grows-and-who-slips">5 · Visit frequency decides who grows and who slips</h3>
+<p><a href="images/household_segments.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="images/household_segments.png" class="img-fluid" alt="Households active in weeks 21–49: growing 988 (+$554K), stable 583 (−$6K), declining 781 (−$417K), lapsed 51 (−$13K)."></a></p>
+<p><span class="cap">Growing households made <strong>63% more trips</strong>. Declining households made <strong>48% fewer</strong> and lost <strong>$417K</strong>.</span></p>
 <div class="sp-insight">
-<p><strong>So what?</strong> Growth came from bigger baskets, but <strong>visit frequency decides which households grow or slip.</strong> Those 781 declining households are the win-back list: recovering even a quarter of their lost spend would add about <strong>$100K</strong>, more than half of the growth the whole panel produced.</p>
+<p><strong>Win-back target:</strong> the 781 declining households. Recovering a quarter of their lost spend ≈ <strong>$100K</strong>.</p>
 </div>
 </section>
-<section id="when-people-shop" class="level3">
-<h3 class="anchored" data-anchor-id="when-people-shop">When people shop</h3>
-<p><a href="images/day_hour.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6"><img src="images/day_hour.png" class="img-fluid" alt="Heatmap of baskets by day position 1–7 and hour 6 to 23. Activity peaks between 3 pm and 7 pm on every day, and Days 4 and 5 are the busiest days."></a></p>
-<p><strong>36% of baskets</strong> are rung up between 3 pm and 7 pm, and the single busiest slot is Day 6 at 5 pm. <strong>Days 4 and 5</strong> carry 32% of all baskets, versus about 13–14% for each other day. The data has no calendar dates, so the dashboard labels them Day 1–7 and doesn’t guess weekday names.</p>
+<section id="busiest-from-3-to-7-pm" class="level3">
+<h3 class="anchored" data-anchor-id="busiest-from-3-to-7-pm">6 · Busiest from 3 to 7 pm</h3>
+<p><a href="images/day_hour.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6"><img src="images/day_hour.png" class="img-fluid" alt="Heatmap of baskets by day 1–7 and hour 6–23. Peak between 3 pm and 7 pm; Days 4 and 5 are busiest."></a></p>
+<p><span class="cap"><strong>36%</strong> of baskets come between 3 and 7 pm. Days 4–5 are the busiest.</span></p>
 </section>
 </section>
-<section id="architecture" class="level2">
-<h2 class="anchored" data-anchor-id="architecture">Architecture</h2>
+<section id="the-pipeline" class="level2">
+<h2 class="anchored" data-anchor-id="the-pipeline">The Pipeline</h2>
 <div class="lake">
-  <div class="lake-col lake-raw"><div class="lake-h">Raw files<small>landing volume</small></div>
-    <ul><li><b>8 CSVs</b> from dunnhumby</li><li>Stored in a Unity Catalog volume</li><li>Never edited</li></ul></div>
+  <div class="lake-col lake-raw"><div class="lake-h">Raw<small>8 CSV files</small></div>
+    <ul><li>Never edited</li></ul></div>
   <div class="lake-col lake-bronze"><div class="lake-h">Bronze<small>as received</small></div>
-    <ul><li>Every business field kept as <b>STRING</b></li><li><b>3 tracking fields</b>: source file, ingestion time, batch ID</li><li>Full history, replayable</li></ul></div>
-  <div class="lake-col lake-silver"><div class="lake-h">Silver<small>clean &amp; conformed</small></div>
-    <ul><li>Cast types, trim, standardize</li><li>Deduplicate, flag exceptions</li><li><b>MERGE</b> on business keys</li><li>Rejects to quarantine</li></ul></div>
-  <div class="lake-col lake-gold"><div class="lake-h">Gold<small>modeled for analysis</small></div>
-    <ul><li><b>3</b> dimensions · <b>3</b> facts</li><li><b>2</b> reference tables</li><li><b>7</b> reporting marts</li><li>KPIs defined once</li></ul></div>
-  <div class="lake-col lake-dash"><div class="lake-h">Dashboard<small>Databricks AI/BI</small></div>
-    <ul><li><b>3 pages</b>: performance, growth, retention</li><li>Live SQL warehouse</li><li>Genie for plain-English questions</li></ul></div>
+    <ul><li>All fields as text</li><li>+ source &amp; batch ID</li></ul></div>
+  <div class="lake-col lake-silver"><div class="lake-h">Silver<small>clean</small></div>
+    <ul><li>Typed &amp; deduped</li><li>Issues flagged</li><li>MERGE loads</li></ul></div>
+  <div class="lake-col lake-gold"><div class="lake-h">Gold<small>model</small></div>
+    <ul><li>Star schema</li><li>7 report tables</li></ul></div>
+  <div class="lake-col lake-dash"><div class="lake-h">Dashboard<small>AI/BI + Genie</small></div>
+    <ul><li>3 pages</li><li>Live SQL</li></ul></div>
 </div>
-<div class="lake-qa"><b>QA &amp; audit tables run alongside every layer:</b> rejected rows · cleaning audits · incremental test results · Gold reconciliation checks</div>
-<div class="runorder"><span><b>00</b>Setup</span><span><b>01</b>Bronze</span><span><b>02</b>Profiling</span><span><b>03</b>Silver</span><span><b>04</b>Incremental tests</span><span><b>04b</b>Production MERGE</span><span><b>05</b>Gold</span><span><b>05b</b>AI labels</span></div>
-<p>Notebooks run in that fixed, documented order on serverless compute.</p>
+<div class="lake-qa"><b>QA tables at every layer:</b> rejected rows · cleaning audits · test results · reconciliation</div>
+<section id="data-quality-flag-dont-delete" class="level3">
+<h3 class="anchored" data-anchor-id="data-quality-flag-dont-delete">Data quality: flag, don’t delete</h3>
+<p><a href="images/data_quality.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7"><img src="images/data_quality.png" class="img-fluid" alt="Records affected by each profiling finding, log scale: missing product size 30,607; fuel and misc lines 28,109; extremely large quantities 23,101; zero quantity and sales 14,428; quantity but no sales 4,451; households without demographics 1,699; sales without quantity 38; missing category 15; positive discounts 10."></a></p>
+<p><span class="cap">18 findings → 48 rules. <strong>100% of rows kept</strong>; bad rows go to quarantine with a reason.</span></p>
 </section>
-<section id="data-quality-cleaning" class="level2">
-<h2 class="anchored" data-anchor-id="data-quality-cleaning">Data Quality &amp; Cleaning</h2>
-<p><a href="images/data_quality.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7"><img src="images/data_quality.png" class="img-fluid" alt="Log-scale bar chart of records affected by each profiling finding, with its handling: missing product size 30,607 kept as NULL; fuel and misc lines 28,109 flagged; extremely large quantities 23,101 flagged; zero quantity and sales 14,428 flagged; quantity but no sales 4,451; households without demographics 1,699 kept; sales without quantity 38; missing category 15 labeled UNKNOWN; positive discounts 10."></a></p>
-<p>Profiling covered missing values, key uniqueness, data types, numeric distributions, financial precision, referential integrity and business-rule violations. It produced <strong>18 findings</strong>, which became <strong>48 documented cleaning rules</strong>. Three principles guided every rule:</p>
-<div class="sp-cards">
-<div class="sp-card">
-<p><span class="n">PRESERVE</span> <span class="t">Keep the original values</span></p>
-<p>Bronze is never edited, and Silver keeps every business value. 100% of records are retained.</p>
-</div>
-<div class="sp-card">
-<p><span class="n">FLAG</span> <span class="t">Mark issues, don’t drop them</span></p>
-<p>Unusual rows carry flags, so each KPI can decide whether to include them, consistently and transparently.</p>
-</div>
-<div class="sp-card">
-<p><span class="n">QUARANTINE</span> <span class="t">Reject with a reason</span></p>
-<p>Rows that fail validation go to a quarantine table with the reason (invalid, duplicate, conflict), never into a silent drop.</p>
-</div>
-<div class="sp-card">
-<p><span class="n">RESULT</span> <span class="t">Clean on the first pass</span></p>
-<p>0 type-conversion failures, 0 duplicate business keys, and all four financial measures reconciled exactly between Bronze and Silver.</p>
-</div>
-</div>
+<section id="revenue-exclude-non-grocery-sales" class="level3">
+<h3 class="anchored" data-anchor-id="revenue-exclude-non-grocery-sales">Revenue: exclude non-grocery sales</h3>
+<p><a href="images/revenue_split.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8"><img src="images/revenue_split.png" class="img-fluid" alt="Waterfall: total recorded sales $8.06M, minus fuel $634K, minus gift cards, coupons and other $42K, equals merchandise revenue $7.38M."></a></p>
+<p><span class="cap">Fuel and gift cards are left out of the revenue KPI, but <strong>kept in the database</strong>.</span></p>
 </section>
-<section id="defining-reliable-metrics" class="level2">
-<h2 class="anchored" data-anchor-id="defining-reliable-metrics">Defining Reliable Metrics</h2>
-<p><a href="images/revenue_split.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8"><img src="images/revenue_split.png" class="img-fluid" alt="Waterfall chart: total recorded sales $8.06M, minus fuel and gasoline $634K, minus gift cards, coupons and other $42K, equals merchandise revenue $7.38M."></a></p>
-<p>The pipeline stores every transaction, and <strong>business rules apply at the KPI level, not the storage level</strong>:</p>
-<ul>
-<li><strong>Revenue:</strong> excludes fuel, gift cards, coupons and deposits, which aren’t grocery sales. Gasoline alone is $634K. That turns $8,057,463.08 of recorded sales into <strong>$7,379,437.07 of merchandise revenue</strong>; the other $678,026.01 (8.4%) stays in the database.</li>
-<li><strong>Product metrics:</strong> count only rows tied to a valid product.</li>
-<li><strong>Purchase activity:</strong> skip rows where quantity and sales are both zero.</li>
-<li><strong>Year-over-year:</strong> compare matching seasonal windows only, so the enrollment ramp in weeks 1–20 doesn’t inflate growth.</li>
-<li><strong>Days of the week:</strong> shown as Day 1–7, because the data has no dates.</li>
-</ul>
-<div class="sp-insight">
-<p><strong>Excluded from a KPI ≠ deleted from the database.</strong> Because the full history is preserved, a metric definition can change later without re-ingesting anything.</p>
-</div>
-</section>
-<section id="incremental-processing-with-merge" class="level2">
-<h2 class="anchored" data-anchor-id="incremental-processing-with-merge">Incremental Processing with MERGE</h2>
-<p>Real data doesn’t arrive once. New baskets show up, old ones get corrected, and some records arrive late or out of order. Rather than reload 2.6M rows each time, the Silver layer uses a <strong>version-aware Delta MERGE</strong> keyed on basket ID + product ID. Every incoming record hits one of four rules:</p>
+<section id="incremental-loads-version-aware-merge" class="level3">
+<h3 class="anchored" data-anchor-id="incremental-loads-version-aware-merge">Incremental loads: version-aware MERGE</h3>
 <div class="merge-rules">
-  <div><span class="if">Fails validation</span>Bad type, missing key or broken reference.<br><span class="then q">QUARANTINE</span></div>
-  <div><span class="if">Key not in Silver</span>A basket line seen for the first time.<br><span class="then i">INSERT</span></div>
-  <div><span class="if">Key exists · newer version</span>A correction to a line already loaded.<br><span class="then u">UPDATE</span></div>
-  <div><span class="if">Key exists · same or older</span>A replay, or a stale copy arriving late.<br><span class="then x">IGNORE</span></div>
+  <div><span class="if">Invalid</span><span class="then q">QUARANTINE</span></div>
+  <div><span class="if">New key</span><span class="then i">INSERT</span></div>
+  <div><span class="if">Newer version</span><span class="then u">UPDATE</span></div>
+  <div><span class="if">Same or older</span><span class="then x">IGNORE</span></div>
 </div>
-<p>The pipeline tracks <strong>event time, arrival time, batch ID and record version</strong> separately, which makes late and out-of-order data safe to handle. I tested it in an isolated QA environment with 7 simulated batches built from historical transactions, plus a replay:</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th>Scenario</th>
-<th>Rule exercised</th>
+<th>Test scenario</th>
 <th>Result</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>Initial load</td>
-<td>Insert</td>
 <td>1,357 inserted</td>
 </tr>
 <tr class="even">
-<td>Replay the same batch</td>
-<td>Ignore (idempotency)</td>
+<td>Replay same batch</td>
 <td>0 changes</td>
 </tr>
 <tr class="odd">
 <td>New records</td>
-<td>Insert</td>
 <td>3,675 inserted</td>
 </tr>
 <tr class="even">
-<td>Corrections to existing records</td>
-<td>Update</td>
+<td>Corrections</td>
 <td>10 updated</td>
 </tr>
 <tr class="odd">
-<td>Late-arriving records</td>
-<td>Insert</td>
+<td>Late arrivals</td>
 <td>524 inserted</td>
 </tr>
 <tr class="even">
-<td>Older versions arriving after newer ones</td>
-<td>Ignore</td>
+<td>Older versions</td>
 <td>10 ignored</td>
 </tr>
 <tr class="odd">
 <td>Invalid record</td>
-<td>Quarantine</td>
 <td>1 quarantined</td>
 </tr>
 <tr class="even">
-<td>Corrected version of the invalid record</td>
-<td>Insert</td>
+<td>Fixed invalid record</td>
 <td>1 reprocessed</td>
 </tr>
 </tbody>
 </table>
-<p><strong>8/8 passed.</strong> The same logic then went into production: 2,595,732 real transactions, 0 duplicate keys, a $0.00 sales difference, and 0 changes on rerun.</p>
 </section>
-<section id="quality-assurance" class="level2">
-<h2 class="anchored" data-anchor-id="quality-assurance">Quality Assurance</h2>
+</section>
+<section id="quality-checks" class="level2">
+<h2 class="anchored" data-anchor-id="quality-checks">Quality Checks</h2>
 <div class="sp-stats sp-qa">
 <div class="sp-stat">
-<p><span class="v">6/6</span> <span class="l">Silver tables passed: retention, unique keys, financial totals, formats</span></p>
+<p><span class="v">6/6</span> <span class="l">Silver checks</span></p>
 </div>
 <div class="sp-stat">
-<p><span class="v">8/8</span> <span class="l">incremental scenarios passed: inserts, updates, late arrivals, reruns, recovery</span></p>
+<p><span class="v">8/8</span> <span class="l">MERGE scenarios</span></p>
 </div>
 <div class="sp-stat">
-<p><span class="v">43/43</span> <span class="l">Gold checks passed: 22 structural and 21 reference checks</span></p>
+<p><span class="v">43/43</span> <span class="l">Gold checks</span></p>
+</div>
+<div class="sp-stat">
+<p><span class="v">$0.00</span> <span class="l">difference, Bronze → Gold</span></p>
 </div>
 </div>
-<p>Every check writes its outcome to a QA table: run tests → compare results → record outcomes → flag failures. Critical Gold checks have to pass before a run can complete, so the dashboard never reads data that failed reconciliation.</p>
 </section>
-<section id="gold-layer-data-model" class="level2">
-<h2 class="anchored" data-anchor-id="gold-layer-data-model">Gold Layer &amp; Data Model</h2>
-<p>The Gold layer is a star schema with facts at three grains. Each reporting mart sits at the grain of the question it answers, and KPIs are defined once and shared across dashboard pages.</p>
+<section id="gold-data-model" class="level2">
+<h2 class="anchored" data-anchor-id="gold-data-model">Gold Data Model</h2>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 23%">
-<col style="width: 23%">
-<col style="width: 23%">
-<col style="width: 30%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Table</th>
-<th>Type</th>
 <th>Grain</th>
 <th style="text-align: right;">Rows</th>
 </tr>
@@ -463,74 +367,63 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td><code>fact_sales_line</code></td>
-<td>Fact</td>
 <td>basket × product</td>
 <td style="text-align: right;">2,595,732</td>
 </tr>
 <tr class="even">
 <td><code>fact_basket</code></td>
-<td>Fact</td>
 <td>basket</td>
 <td style="text-align: right;">276,484</td>
 </tr>
 <tr class="odd">
 <td><code>fact_household_week</code></td>
-<td>Fact</td>
 <td>household × week</td>
 <td style="text-align: right;">121,103</td>
 </tr>
 <tr class="even">
 <td><code>dim_product</code></td>
-<td>Dimension</td>
 <td>product</td>
 <td style="text-align: right;">92,353</td>
 </tr>
 <tr class="odd">
 <td><code>dim_household</code></td>
-<td>Dimension</td>
 <td>household</td>
 <td style="text-align: right;">2,500</td>
 </tr>
 <tr class="even">
 <td><code>dim_week</code></td>
-<td>Dimension</td>
 <td>week</td>
 <td style="text-align: right;">102</td>
 </tr>
-<tr class="odd">
-<td><code>ref_txn_category</code></td>
-<td>Reference</td>
-<td>transaction category (revenue rules)</td>
-<td style="text-align: right;">—</td>
-</tr>
 </tbody>
 </table>
-<p><strong>7 reporting marts</strong> feed the dashboard: <code>rpt_weekly_kpi</code> (week), <code>rpt_day_hour</code> (period × day × hour), <code>rpt_household_segment</code> (household), <code>rpt_growth_drivers</code> (comparison scope), <code>rpt_category_performance</code> (department × commodity), <code>rpt_product_performance</code> (product) and <code>rpt_promo_exposure</code> (household).</p>
+<p>Plus 7 report tables, one per dashboard question.</p>
 </section>
 <section id="dashboard" class="level2">
 <h2 class="anchored" data-anchor-id="dashboard">Dashboard</h2>
-<p>The Gold marts feed a three-page <strong>Databricks AI/BI dashboard</strong> on a live SQL warehouse, so its numbers always match the latest pipeline run:</p>
-<ol type="1">
-<li><strong>Business Performance:</strong> sales and shopping trends, and the day × hour rhythm</li>
-<li><strong>Growth Opportunities:</strong> the households × trips × basket-value breakdown, with net price per unit shown next to trips and basket value to separate real growth from inflation</li>
-<li><strong>Customer Retention:</strong> growing, declining and lapsed households, and who to win back</li>
-</ol>
-<p>A <strong>Genie</strong> space lets users ask questions in plain English, and <code>ai_query</code> labels baskets by shopping mission. A saved extract serves as a fallback if the warehouse is unavailable.</p>
+<div class="sp-cards three">
+<div class="sp-card">
+<p><span class="n">PAGE 1</span> <span class="t">Performance</span></p>
+<p>Sales and shopping trends</p>
+</div>
+<div class="sp-card">
+<p><span class="n">PAGE 2</span> <span class="t">Growth</span></p>
+<p>Households × trips × basket value</p>
+</div>
+<div class="sp-card">
+<p><span class="n">PAGE 3</span> <span class="t">Retention</span></p>
+<p>Who to win back</p>
+</div>
+</div>
 </section>
 <section id="limitations" class="level2">
 <h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
 <ul>
-<li>Record versions and arrival order were <strong>simulated</strong> from the static historical dataset. There was no real update feed.</li>
-<li>The production incremental MERGE covers the transactions table only.</li>
-<li>With no calendar dates, seasonality can only be compared across matching week windows.</li>
-<li>Household segments use simple ±20% spend thresholds; they describe what happened, not why.</li>
-<li>Demographic analyses cover only the 32% of households with demographic data.</li>
+<li>Updates and late arrivals were <strong>simulated</strong>; there was no live feed.</li>
+<li>No calendar dates, so seasons are matched by week number.</li>
+<li>Demographics cover only 32% of households.</li>
 </ul>
-</section>
-<section id="tools" class="level2">
-<h2 class="anchored" data-anchor-id="tools">Tools</h2>
-<p>Databricks (Unity Catalog, Delta Lake, serverless notebooks, SQL warehouse, AI/BI dashboards, Genie, <code>ai_query</code>) · SQL · Python (pandas, matplotlib)</p>
-<p><em>Team project for MGTA 457 Business Intelligence Systems at UC San Diego (Rady School of Management), with Ben Hsu. The charts on this page were rebuilt in Python from the raw dunnhumby CSVs using the same KPI rules as the pipeline; the merchandise-revenue total matches the pipeline within 0.03%.</em></p>
+<p><em>With Ben Hsu, MGTA 457, UC San Diego. Charts rebuilt in Python from the raw data; revenue matches the pipeline within 0.03%.</em></p>
 
 
 </section>

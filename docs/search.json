@@ -627,7 +627,7 @@
     "href": "projects/project7/index.html",
     "title": "Retail BI Pipeline on Databricks",
     "section": "",
-    "text": "MGTA 457 · Business Intelligence Systems · Team of 2\nIs the business growing, where is the growth coming from, and which households should we grow or win back? Before a dashboard can answer that, the numbers behind it have to be right.\n\n\n2.6M transaction lines\n\n\n+6.6% season-matched revenue growth\n\n\n48 documented cleaning rules\n\n\n57/57 automated checks passed\n\n\n\nDatabricks Delta Lake Unity Catalog SQL Python Databricks AI/BI Genie"
+    "text": "MGTA 457 · Business Intelligence Systems · Team of 2\nIs the business growing, and where is the growth coming from? First, make sure the numbers are right.\n\n\n2.6M transaction lines\n\n\n+6.6% revenue growth, same season\n\n\n48 cleaning rules\n\n\n57/57 automated checks passed\n\n\n\nDatabricks Delta Lake Unity Catalog SQL Python AI/BI Dashboard Genie"
   },
   {
     "objectID": "projects/project7/index.html#at-a-glance",
@@ -697,14 +697,14 @@
     "href": "projects/project7/index.html#dashboard",
     "title": "Retail BI Pipeline on Databricks",
     "section": "Dashboard",
-    "text": "Dashboard\nThe Gold marts feed a three-page Databricks AI/BI dashboard on a live SQL warehouse, so its numbers always match the latest pipeline run:\n\nBusiness Performance: sales and shopping trends, and the day × hour rhythm\nGrowth Opportunities: the households × trips × basket-value breakdown, with net price per unit shown next to trips and basket value to separate real growth from inflation\nCustomer Retention: growing, declining and lapsed households, and who to win back\n\nA Genie space lets users ask questions in plain English, and ai_query labels baskets by shopping mission. A saved extract serves as a fallback if the warehouse is unavailable."
+    "text": "Dashboard\n\n\nPAGE 1 Performance\nSales and shopping trends\n\n\nPAGE 2 Growth\nHouseholds × trips × basket value\n\n\nPAGE 3 Retention\nWho to win back"
   },
   {
     "objectID": "projects/project7/index.html#limitations",
     "href": "projects/project7/index.html#limitations",
     "title": "Retail BI Pipeline on Databricks",
     "section": "Limitations",
-    "text": "Limitations\n\nRecord versions and arrival order were simulated from the static historical dataset. There was no real update feed.\nThe production incremental MERGE covers the transactions table only.\nWith no calendar dates, seasonality can only be compared across matching week windows.\nHousehold segments use simple ±20% spend thresholds; they describe what happened, not why.\nDemographic analyses cover only the 32% of households with demographic data."
+    "text": "Limitations\n\nUpdates and late arrivals were simulated; there was no live feed.\nNo calendar dates, so seasons are matched by week number.\nDemographics cover only 32% of households.\n\nWith Ben Hsu, MGTA 457, UC San Diego. Charts rebuilt in Python from the raw data; revenue matches the pipeline within 0.03%."
   },
   {
     "objectID": "projects/project7/index.html#tools",
@@ -858,7 +858,7 @@
     "href": "projects.html",
     "title": "Projects",
     "section": "",
-    "text": "Retail BI Pipeline on Databricks\n\n\nMedallion pipeline, version-aware Delta MERGE and 57 automated checks on Dunnhumby’s The Complete Journey. A season-matched comparison shows 6.6%…\n\n\n\nDec 9, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nMarketplace Growth Intelligence\n\n\nLayered PostgreSQL models, growth decomposition and an explainable Category × Region opportunity score on 96K Olist orders, served in a Streamlit…\n\n\n\nOct 27, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nNYC Property Tax Fraud Detection\n\n\nFeature engineering, PCA and an autoencoder to rank 1M+ NYC properties by how suspicious their valuations look.\n\n\n\nMay 27, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nCredit Card Fraud Detection\n\n\nVelocity-based feature engineering and LightGBM on 98K card transactions, with a cutoff chosen by net savings.\n\n\n\nMay 6, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nWhat Makes a Hit? Spotify Song Popularity\n\n\nHypothesis testing, feature engineering and hit classification on 89K Spotify tracks.\n\n\n\nJan 25, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nFOMO Marketing\n\n\nA slide deck on the psychology of fear of missing out (scarcity, loss aversion and social comparison) and how brands like Airbnb, Booking.com and…\n\n\n\n\n\n\n\n\n\n\n\n\nExplore Taiwan 🇹🇼\n\n\nA visual Quarto slide deck touring North, Central, South and East Taiwan, with must-visit spots in each region.\n\n\n\n\n\nNo matching items"
+    "text": "Retail BI Pipeline on Databricks\n\n\nMedallion pipeline, version-aware Delta MERGE and 57 automated checks on Dunnhumby’s The Complete Journey. Season-matched revenue grew 6.6%, driven…\n\n\n\nDec 9, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nMarketplace Growth Intelligence\n\n\nLayered PostgreSQL models, growth decomposition and an explainable Category × Region opportunity score on 96K Olist orders, served in a Streamlit…\n\n\n\nOct 27, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nNYC Property Tax Fraud Detection\n\n\nFeature engineering, PCA and an autoencoder to rank 1M+ NYC properties by how suspicious their valuations look.\n\n\n\nMay 27, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nCredit Card Fraud Detection\n\n\nVelocity-based feature engineering and LightGBM on 98K card transactions, with a cutoff chosen by net savings.\n\n\n\nMay 6, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nWhat Makes a Hit? Spotify Song Popularity\n\n\nHypothesis testing, feature engineering and hit classification on 89K Spotify tracks.\n\n\n\nJan 25, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nFOMO Marketing\n\n\nA slide deck on the psychology of fear of missing out (scarcity, loss aversion and social comparison) and how brands like Airbnb, Booking.com and…\n\n\n\n\n\n\n\n\n\n\n\n\nExplore Taiwan 🇹🇼\n\n\nA visual Quarto slide deck touring North, Central, South and East Taiwan, with must-visit spots in each region.\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "about.html",
@@ -872,6 +872,34 @@
     "href": "projects/project7/index.html#what-the-data-shows",
     "title": "Retail BI Pipeline on Databricks",
     "section": "What the Data Shows",
-    "text": "What the Data Shows\n\nComparing like with like\n\nWeekly revenue climbs from $5K in week 1 to about $76K by week 21. That ramp is the panel filling up (87 households shopped in week 1, 1,294 in week 20), not the business growing. So every year-over-year number on this page compares two 29-week windows at the same point in the year, after enrollment: weeks 21–49 vs. 73–101. Week 102 is dropped because it’s a partial week.\nThe comparison window changes the answer a lot:\n\nA naive first-half vs. second-half split shows +27% revenue and +21% more trips per household. Almost all of that is the enrollment ramp. Once the windows are matched, trip frequency is flat to slightly down.\n\n\nWhere the 6.6% came from\n\n\n+6.6% merchandise revenue, $2.23M → $2.38M\n\n\n+1.2% active households, 2,403 → 2,431\n\n\n−1.3% trips per household, 32.1 → 31.7\n\n\n+6.8% basket value, $28.95 → $30.91\n\n\n\nRevenue = households × trips per household × basket value. Almost all of the growth sits in basket value (+6.8%). That breaks down into 4.0% more products per basket and 2.7% more spend per product, so customers put more in the cart, and prices or the product mix moved up a little.\n\nNo single category drives it. The eight biggest gainers add about $33K of the $147K increase. That fits the basket story: households added a few more everyday items (frozen meals, soup, milk, snacks) to each trip. Soft drinks are the one notable decline (−$7.5K).\n\n\nWho is growing and who is slipping\n\nHouseholds active in the first window are grouped by how their spend changed (growing: more than +20%, declining: worse than −20%, lapsed: no purchase in the second window).\nThe flat aggregate hides two opposite moves. 988 growing households made 63% more trips (21.8K → 35.7K) and added $554K. 781 declining households made 48% fewer trips (29.8K → 15.6K) and gave back $417K.\n\nSo what? Growth came from bigger baskets, but visit frequency decides which households grow or slip. Those 781 declining households are the win-back list: recovering even a quarter of their lost spend would add about $100K, more than half of the growth the whole panel produced.\n\n\n\nWhen people shop\n\n36% of baskets are rung up between 3 pm and 7 pm, and the single busiest slot is Day 6 at 5 pm. Days 4 and 5 carry 32% of all baskets, versus about 13–14% for each other day. The data has no calendar dates, so the dashboard labels them Day 1–7 and doesn’t guess weekday names."
+    "text": "What the Data Shows\n\n1 · The first 20 weeks aren’t growth\n\nHouseholds were still joining in weeks 1–20. So I compare the same 29 weeks in each year: weeks 21–49 vs. 73–101.\n\n\n2 · A naive comparison overstates growth 4×\n\nNaive: +27%. Same-season: +6.6%.\n\n\n3 · Growth came from bigger baskets, not more trips\n\nBasket value +6.8%. Trips per household −1.3%.\n\n\n4 · Everyday items added to the basket\n\nFrozen meals, soup, milk and snacks grew. Soft drinks fell.\n\n\n5 · Visit frequency decides who grows and who slips\n\nGrowing households made 63% more trips. Declining households made 48% fewer and lost $417K.\n\nWin-back target: the 781 declining households. Recovering a quarter of their lost spend ≈ $100K.\n\n\n\n6 · Busiest from 3 to 7 pm\n\n36% of baskets come between 3 and 7 pm. Days 4–5 are the busiest."
+  },
+  {
+    "objectID": "projects/project7/index.html#the-data",
+    "href": "projects/project7/index.html#the-data",
+    "title": "Retail BI Pipeline on Databricks",
+    "section": "The Data",
+    "text": "The Data\n\n\nDATASET 2,500\nhouseholds, 102 weeks of grocery purchases (dunnhumby)\n\n\nCHALLENGE No dates\nonly week numbers 1–102, and households joined over weeks 1–20\n\n\nMY ROLE Pipeline + QA\nBronze, Silver, profiling, cleaning, MERGE and tests. Ben Hsu built Gold and the dashboard."
+  },
+  {
+    "objectID": "projects/project7/index.html#the-pipeline",
+    "href": "projects/project7/index.html#the-pipeline",
+    "title": "Retail BI Pipeline on Databricks",
+    "section": "The Pipeline",
+    "text": "The Pipeline\n\n  Raw8 CSV files\n    Never edited\n  Bronzeas received\n    All fields as text+ source & batch ID\n  Silverclean\n    Typed & dedupedIssues flaggedMERGE loads\n  Goldmodel\n    Star schema7 report tables\n  DashboardAI/BI + Genie\n    3 pagesLive SQL\n\nQA tables at every layer: rejected rows · cleaning audits · test results · reconciliation\n\nData quality: flag, don’t delete\n\n18 findings → 48 rules. 100% of rows kept; bad rows go to quarantine with a reason.\n\n\nRevenue: exclude non-grocery sales\n\nFuel and gift cards are left out of the revenue KPI, but kept in the database.\n\n\nIncremental loads: version-aware MERGE\n\n  InvalidQUARANTINE\n  New keyINSERT\n  Newer versionUPDATE\n  Same or olderIGNORE\n\n\n\n\nTest scenario\nResult\n\n\n\n\nInitial load\n1,357 inserted\n\n\nReplay same batch\n0 changes\n\n\nNew records\n3,675 inserted\n\n\nCorrections\n10 updated\n\n\nLate arrivals\n524 inserted\n\n\nOlder versions\n10 ignored\n\n\nInvalid record\n1 quarantined\n\n\nFixed invalid record\n1 reprocessed"
+  },
+  {
+    "objectID": "projects/project7/index.html#quality-checks",
+    "href": "projects/project7/index.html#quality-checks",
+    "title": "Retail BI Pipeline on Databricks",
+    "section": "Quality Checks",
+    "text": "Quality Checks\n\n\n6/6 Silver checks\n\n\n8/8 MERGE scenarios\n\n\n43/43 Gold checks\n\n\n$0.00 difference, Bronze → Gold"
+  },
+  {
+    "objectID": "projects/project7/index.html#gold-data-model",
+    "href": "projects/project7/index.html#gold-data-model",
+    "title": "Retail BI Pipeline on Databricks",
+    "section": "Gold Data Model",
+    "text": "Gold Data Model\n\n\n\nTable\nGrain\nRows\n\n\n\n\nfact_sales_line\nbasket × product\n2,595,732\n\n\nfact_basket\nbasket\n276,484\n\n\nfact_household_week\nhousehold × week\n121,103\n\n\ndim_product\nproduct\n92,353\n\n\ndim_household\nhousehold\n2,500\n\n\ndim_week\nweek\n102\n\n\n\nPlus 7 report tables, one per dashboard question."
   }
 ]

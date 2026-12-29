@@ -141,3 +141,10 @@ main table td.best, main table .best { color: var(--sp-accent); font-weight: 600
 @media (max-width: 460px) {
   .lake, .merge-rules, .kpi-row { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* concise layout helpers */
+.sp-cards.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sp-card.big .t { font-size: 1.6rem; font-weight: 600; color: var(--sp-ink); margin: .2rem 0 .2rem; }
+main h3 { font-size: 1.15rem; margin-top: 2.2rem; }
+.cap { font-size: .92rem; color: var(--sp-ink2); margin: -.4rem 0 1.4rem; }
+@media (max-width: 760px) { .sp-cards.three { grid-template-columns: 1fr; } }
